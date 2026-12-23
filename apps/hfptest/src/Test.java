@@ -87,12 +87,12 @@ public class Test extends Activity implements BluetoothProfile.ServiceListener {
   super.onCreate(b);getWindow().setStatusBarColor(bg);getWindow().setNavigationBarColor(bg);
   ScrollView root=new ScrollView(this); root.setBackgroundColor(bg);
   panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(dp(22),dp(24),dp(22),dp(30));root.addView(panel);setContentView(root);
-  text("131   /   HFP TEST     1.1",14,green,0);
+  text("131   /   HFP TEST     1.2",14,green,0);
   text("Telefon bağlantısı",28,white,14);
   name=text("Eşleşmiş telefon aranıyor…",18,gray,8);
   status=text("Hazırlanıyor…",18,green,20);
-  result=text("Yalnızca @PEER_SUFFIX@ ile biten tek eşleşme kullanılabilir.",15,gray,8);
-  text("SON OLAYLAR  ·  @PEER_SUFFIX@",13,green,16);
+  result=text("Tek bir POCO X3 NFC eşleşmesi gerekli.",15,gray,8);
+  text("SON OLAYLAR",13,green,16);
   events=text("Bu ekran açıkken gelen bildirimler burada görünür.",15,white,5);
   events.setMinLines(2);
   pickup=button("Yanıtla / Bekletilen çağrıyı sürdür",false,v->ask());
@@ -116,10 +116,13 @@ public class Test extends Activity implements BluetoothProfile.ServiceListener {
   try{
    if(!bt.isEnabled()){status.setText("Bluetooth’u açıp Yenile’ye dokun.");return;}
    ArrayList<BluetoothDevice> found=new ArrayList<>();
-   for(BluetoothDevice d:bt.getBondedDevices())if(d.getAddress().toUpperCase(Locale.ROOT).endsWith(":@PEER_SUFFIX@"))found.add(d);
-   if(found.size()!=1){name.setText("@PEER_SUFFIX@ ile biten eşleşme sayısı "+found.size());status.setText("Tek bir telefon doğrulanamadı");return;}
+   String suffix="@PEER_SUFFIX@";
+   for(BluetoothDevice d:bt.getBondedDevices()){
+    if("POCO X3 NFC".equalsIgnoreCase(d.getName()) && (suffix.isEmpty() || d.getAddress().endsWith(":"+suffix)))found.add(d);
+   }
+   if(found.size()!=1){name.setText("POCO X3 NFC eşleşme sayısı "+found.size());status.setText("Tek bir telefon doğrulanamadı");return;}
    BluetoothDevice d=found.get(0);String label=d.getName();
-   name.setText((label==null?"İsimsiz telefon":label)+"  ·  @PEER_SUFFIX@");peer=d;
+   name.setText((label==null?"İsimsiz telefon":label)+"  ·  "+d.getAddress().substring(12));peer=d;
    if(profile!=null){ready();return;}
    status.setText("HFP servisi bekleniyor…");
    if(!started)started=bt.getProfileProxy(this,this,HF);
@@ -142,10 +145,10 @@ public class Test extends Activity implements BluetoothProfile.ServiceListener {
   try{
    for(PhoneAccountHandle h:getSystemService(TelecomManager.class).getCallCapablePhoneAccounts()){
     if(h.getComponentName().getPackageName().equals("com.android.bluetooth")&&h.getComponentName().getClassName().endsWith(".HfpClientConnectionService")&&peer.getAddress().equalsIgnoreCase(h.getId())){
-     result.setText("@PEER_SUFFIX@ için Bluetooth arama hesabı doğrulandı. Görüşme sesi henüz sınanmadı.");return;
+     result.setText("POCO için Bluetooth arama hesabı doğrulandı. Görüşme sesi henüz sınanmadı.");return;
     }
    }
-   result.setText("@PEER_SUFFIX@ için görünür bir HFP arama hesabı bulunamadı.");
+   result.setText("POCO için görünür bir HFP arama hesabı bulunamadı.");
   }catch(Exception e){result.setText("Hesap kontrolü yapılamadı · "+e.getClass().getSimpleName());}
  }
  void error(Exception e){
@@ -170,7 +173,7 @@ public class Test extends Activity implements BluetoothProfile.ServiceListener {
    specific=false;try{n=bt.getProfileConnectionState(HF);}catch(Exception ignored){}
   }
   String[] names={"Bağlı değil","Bağlanıyor…","Bağlı","Ayrılıyor…"};
-  status.setText((specific?"@PEER_SUFFIX@":"Genel HFP")+" · "+(n>=0&&n<4?names[n]:"Durum okunamadı"));
+  status.setText((specific?"POCO":"Genel HFP")+" · "+(n>=0&&n<4?names[n]:"Durum okunamadı"));
   return n;
  }
  void watch(boolean connect){

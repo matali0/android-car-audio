@@ -445,7 +445,7 @@ body.withBar header{padding-top:14px}
 <div id=shade hidden onclick="menuToggle(false)"></div>
 <aside class=box id=drawer hidden>
 <div class=row><b>Fİ Audio FR-2000</b><small>BLE<span id="bleVersion"></span></small></div>
-<p>@RADIO_MAC@</p>
+<button class=pill onclick="Preview.editRadio()">Teyp adresini ayarla</button>
 <button id=launchHome class=pill onclick="menuToggle(false);Preview.launcher()">Tablet ana ekranı</button>
 <button id=demoSwitch aria-pressed=false onclick="switchDemo()"><span id=demoLabel>Demo modu</span><i></i></button>
 <div class=row><button class=primary onclick="Radio.connect(true)">Yeniden bağlan</button><button class=pill onclick="Radio.connect(false)">Bağı kes</button></div>

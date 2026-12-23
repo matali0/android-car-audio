@@ -2,7 +2,7 @@
 
 ## Performance ve Launcher
 
-Performance APK’sını araç ekranına veya telefona kurun. Önce demo modunda deneyin. Gerçek teyp kontrolü için doğru BLE adresiyle derleyin ve Yakındaki cihazlar iznini verin. Medya ve bildirimler için bildirim erişimi, ses analizi için mikrofon, sürüş bilgileri için konum ve otomatik öne gelme için gerekirse diğer uygulamaların üzerinde gösterme izni kullanılır. Kullanmadığınız özelliklerin izinlerini kapalı bırakabilirsiniz.
+Performance APK’sını araç ekranına veya telefona kurun. Önce demo modunda deneyin. Gerçek teyp kontrolü için demo modunu kapatın, üstteki cihaz adına dokunup Teyp adresini ayarla seçeneğinden BLE adresini girin ve Yakındaki cihazlar iznini verin. Medya ve bildirimler için bildirim erişimi, ses analizi için mikrofon, sürüş bilgileri için konum ve otomatik öne gelme için gerekirse diğer uygulamaların üzerinde gösterme izni kullanılır. Kullanmadığınız özelliklerin izinlerini kapalı bırakabilirsiniz.
 
 Android’in varsayılan ana ekran uygulamalarından Performance Launcher’ı seçin. Eski başlatıcıya aynı menüden dönebilirsiniz. OBD ekranı eşleşmiş Bluetooth seri adaptörü üzerinden devir, hız ve soğutma suyu sıcaklığını sorgular. Ayarları araç park halindeyken yapın.
 

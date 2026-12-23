@@ -32,4 +32,4 @@ HAZIR mesajından sonra [tek görüşme adımlarını](SETUP.md) izleyin. Betik 
 
 ## Doğrulama kapsamı
 
-Üç APK yerel örnek adreslerle derlendi ve imzaları denetlendi. Relay simülasyonu yerel arama olmaması, rota izni, bayrağın geri alınması, tekrar ve farklı çağrı kimliğini sınar. Üç ZIP ve beş yama çıktısı çevrimdışı kontrol edildi. Bu kontroller fiziksel çağrı, sürüş veya mikrofon testi yerine geçmez.
+Üç APK kişisel adres eklenmeden derlendi ve imzaları denetlendi. Relay simülasyonu yerel arama olmaması, rota izni, bayrağın geri alınması, tekrar ve farklı çağrı kimliğini sınar. Üç ZIP ve beş yama çıktısı çevrimdışı kontrol edildi. Bu kontroller fiziksel çağrı, sürüş veya mikrofon testi yerine geçmez.

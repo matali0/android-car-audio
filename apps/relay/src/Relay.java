@@ -33,7 +33,7 @@ public final class Relay implements IXposedHookLoadPackage {
       Object s=outer.get(h.thisObject);issued.remove(s);
       if(h.hasThrowable()||!call.isInstance(m.obj)||!outgoing.getBoolean(m.obj)||multi.getBoolean(m.obj))return;
       BluetoothDevice d=(BluetoothDevice)cur.get(s);
-      if(d==null||!d.equals(dev.get(m.obj))||!d.getAddress().endsWith(":@PEER_SUFFIX@")||d.getBondState()!=12||!"POCO X3 NFC".equalsIgnoreCase(d.getName()))return;
+      if(d==null||!d.equals(dev.get(m.obj))||(!"@PEER_SUFFIX@".isEmpty()&&!d.getAddress().endsWith(":@PEER_SUFFIX@"))||d.getBondState()!=12||!"POCO X3 NFC".equalsIgnoreCase(d.getName()))return;
       Map<?,?> live=(Map<?,?>)calls.get(s);
       if(live.size()==1&&live.get(-1)==m.obj&&uuid.get(m.obj)!=null){issued.put(s,uuid.get(m.obj));Log.i(TAG,"LOCAL_DIAL");}
      }catch(Throwable e){Log.w(TAG,"Dial check unavailable");}

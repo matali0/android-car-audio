@@ -14,7 +14,7 @@ public class Main extends Activity {
  PhoneVolume levels; Plus plus; Drive drive;Tracks tracks;
  final Handler h=new Handler(Looper.getMainLooper());
  final String permission=Build.VERSION.SDK_INT>=31?"android.permission.BLUETOOTH_CONNECT":"android.permission.BLUETOOTH";
- final String addr="@RADIO_MAC@";
+ String addr;
  WebView w; BluetoothGatt g; BluetoothGattCharacteristic c;
  volatile boolean ready,active;boolean busy,wanted=true,loaded,asked;
  int retries=0;
@@ -25,6 +25,26 @@ public class Main extends Activity {
  void toast(String s){js("msg("+JSONObject.quote(s)+")");}
  boolean fullscreen,demo,changing;
  public class Preview {
+  @JavascriptInterface public void editRadio(){h.post(()->{
+   if(!active||changing||isFinishing())return;
+   if(demo){toast("Önce demo modunu kapat");return;}
+   android.widget.EditText input=new android.widget.EditText(Main.this);
+   input.setSingleLine(true);input.setHint("AA:BB:CC:DD:EE:FF");input.setText(addr);
+   input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+   AlertDialog dialog=new AlertDialog.Builder(Main.this).setTitle("FR2000 BLE adresi")
+     .setMessage("Teybin kontrol adresini gir. Silmek için alanı boş bırak.")
+     .setView(input).setNegativeButton("İptal",null).setPositiveButton("Kaydet",null).show();
+   dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+    String value=input.getText().toString().trim().toUpperCase(Locale.ROOT).replace('-',':');
+    if(!value.isEmpty()&&!BluetoothAdapter.checkBluetoothAddress(value)){
+     input.setError("AA:BB:CC:DD:EE:FF biçimini kullan");return;
+    }
+    dialog.dismiss();wanted=false;close();addr=value;
+    getSharedPreferences("radio",0).edit().putString("ble",addr).apply();
+    retries=0;asked=false;wanted=!addr.isEmpty();
+    if(wanted)start();else state("Adres silindi");
+   });
+  });}
   @JavascriptInterface public void launcher(){h.post(()->{if(active)startActivity(new Intent(Main.this,Home.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));});}
   @JavascriptInterface public void microphone(boolean on){drive.sourceMic(on);}
   @JavascriptInterface public void spectrumOn(boolean on){if(demo)drive.sources(false,on);}
@@ -63,6 +83,7 @@ public class Main extends Activity {
  }
  protected void onCreate(Bundle b){
   super.onCreate(b);
+  addr=getSharedPreferences("radio",0).getString("ble","@RADIO_MAC@");
   demo=getSharedPreferences("display",0).getBoolean("demo",false);
   fullscreen=getSharedPreferences("display",0).getBoolean("fullscreen",false);
   w=new WebView(this);w.setBackgroundColor(0xff101114);
@@ -108,7 +129,7 @@ public class Main extends Activity {
  void fail(String s){close();state(s);if(active&&wanted&&retries++<2)h.postDelayed(retry,2500);}
  void start(){
   if(demo||changing||!active||!wanted||g!=null||!loaded)return;
-  if(addr.isEmpty()){state("Teyp adresi derleme sırasında ayarlanmadı");return;}
+  if(addr.isEmpty()){state("Menüden teyp adresini gir");return;}
   h.removeCallbacks(retry);
   if(checkSelfPermission(permission)!=PackageManager.PERMISSION_GRANTED){
    state("Yakındaki cihazlara izin ver");
