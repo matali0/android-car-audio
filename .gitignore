@@ -1,0 +1,15 @@
+/.local/
+/dist/
+/build/
+*.apk
+*.zip
+*.acdb
+*.so
+*.p12
+*.jks
+*.keystore
+*.log
+*.tar.gz
+.env*
+secret
+local.properties
