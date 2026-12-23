@@ -1,0 +1,1 @@
+package android.bluetooth; public class BluetoothDevice{public String getAddress(){return "00:00:00:00:@PEER_SUFFIX@";}public String getName(){return "POCO X3 NFC";}public int getBondState(){return 12;}}

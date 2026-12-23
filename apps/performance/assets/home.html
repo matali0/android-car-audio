@@ -1,0 +1,535 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--blue:#79c8ff;--line:#ffffff14}
+body{margin:0;color:#f6f9ff;background:#090f16;font:16px Arial,sans-serif}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;padding:8px 14px;border-radius:13px}
+button:active{opacity:.6}svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#frame{padding:0 3vw;height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 25%,#172c41,transparent 62%)}
+header,footer,.row,.transport,.head{display:flex;align-items:center;justify-content:space-between}
+header{height:13vh;min-height:50px}
+header b{font:bold italic 23px Arial;letter-spacing:-.4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:55vw}
+header b i{color:var(--blue);padding-right:7px}
+header button,footer button{padding:6px 12px}
+header button{background:#ffffff0a;margin-left:6px}
+main{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:1fr;grid-gap:2vw;flex:1;min-height:0}
+#side{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#clockBox{display:flex;align-items:center;padding:0 1vw 1vh}
+#clock{font-size:7.3vw;letter-spacing:-.055em;font-weight:bold;font-variant-numeric:tabular-nums}
+#date{margin-left:2vw;color:#b0c6de;line-height:1.5;font-size:1.75vw}
+#music{border-radius:22px;padding:2.2vw;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;background:linear-gradient(115deg,#213c55,#122333);border:1px solid var(--line)}
+#meta{justify-content:flex-start;padding:0;text-align:left;border-radius:8px;min-width:0}
+#artbox{background:#ffffff0e;border-radius:14px;width:10vw;height:10vw;flex-shrink:0;display:grid;place-items:center;color:var(--blue);overflow:hidden}
+#artbox img{width:100%;height:100%;object-fit:cover}#artbox svg{width:52%;height:52%}
+#lines{padding-left:1.6vw;min-width:0}#lines>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#source{color:var(--blue);font-weight:bold;font-size:13px}
+#title{font-size:2.35vw;padding:7px 0}#artist{color:#c2d2e1;font-size:1.55vw}
+.transport{justify-content:space-evenly;margin-top:1vh}
+.transport button{width:54px;height:54px;padding:8px}.transport svg{fill:currentColor;stroke:none;width:29px;height:29px}
+#play{border-radius:50%;background:#f1f7ff;color:#12283c}
+#tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-gap:1.3vw;min-width:0}
+.tile{min-width:0;flex-direction:column;align-items:flex-start;padding:1.8vw;justify-content:space-between;border-radius:19px;border:1px solid var(--line);background:#151f2a;font-weight:bold;font-size:1.75vw}
+.tile svg{color:var(--blue);width:32px;height:32px}.tile:first-child{background:#98d5ff;color:#0d2437}.tile:first-child svg{color:#0d2437}
+.tile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+footer{height:17vh;min-height:60px}footer button{font-size:14px}footer button svg{margin-right:7px}
+#volRow{display:flex;align-items:center;width:34%;color:var(--blue)}#volRow button{font-size:24px;padding:4px 10px}
+input[type=range]{min-width:0;flex:1;accent-color:var(--blue);height:34px}#level{min-width:22px;text-align:center}
+#panel{position:fixed;inset:0;top:0;bottom:0;right:0;left:0;background:#0d151f;padding:0 4vw 28px;overflow:auto}
+.head{background:#0d151f;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);min-height:58px}
+.head b{font-size:21px}.head button{color:var(--blue)}
+input[type=text]{border:1px solid #ffffff20;background:#1b2735;user-select:text;padding:12px;border-radius:10px;min-width:0;width:100%;margin:12px 0}
+#grid,.tools{display:grid;grid-gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#grid button,.tools button,.item,.setting{background:#182432;border-radius:12px;min-height:60px;justify-content:flex-start;text-align:left}
+#grid button{flex-direction:column;padding:10px 4px;font-size:14px}
+#grid span{width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid img{height:40px;width:40px;margin-bottom:7px;object-fit:contain}
+.item,.setting{width:100%;margin:7px 0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+#letters .item{display:block;overflow-wrap:anywhere}
+p,small{color:#a2b6c8;line-height:1.4}h3{color:var(--blue);font-size:15px;margin:20px 0 8px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+#bright{max-width:50%}#tip{position:fixed;bottom:10vh;left:10vw;width:80vw;background:#f6f9ff;color:#152233;padding:12px;text-align:center;z-index:5;border-radius:15px}
+.lite #frame{background:#0d1720}.lite #music{background:#182d42}.lite *{transition:none!important}
+@media(orientation:portrait){
+ header{height:9vh}main{display:flex;flex-direction:column;justify-content:space-evenly}#clock{font-size:15vw}#date{font-size:4vw;margin-left:6vw}
+ #music{padding:4vw}#title{font-size:5.5vw}#artist{font-size:4vw}#artbox{width:19vw;height:19vw}
+ #lines{padding-left:4vw}#tiles{height:36vh;grid-gap:2vw}.tile{font-size:4vw;padding:3vw;flex-direction:row;align-items:center;justify-content:flex-start}
+ .tile svg{width:24px;height:24px;margin-right:8px}footer{flex-wrap:wrap;height:auto;justify-content:space-around;padding-bottom:6px}#volRow{order:-1;width:95%}footer button{font-size:12px;padding:5px}
+ #grid,.tools{grid-template-columns:repeat(3,minmax(0,1fr))}#grid button,.tools button{font-size:13px}
+}
+@media(max-height:410px) and (orientation:landscape){
+ #clock{font-size:6vw}#artbox{height:8vw;width:8vw}#music{padding:1.5vw}.transport button{width:42px;height:42px;min-height:40px}#artist{font-size:13px}.tile{padding:1.1vw;flex-direction:row;align-items:center;justify-content:flex-start;font-size:14px}.tile svg{width:22px;height:22px;margin-right:7px}footer button{font-size:12px;padding:4px}footer{min-height:49px}
+}
+@media(max-width:700px) and (orientation:landscape){footer button{font-size:0}.tile{font-size:12px}#volRow{width:46%}#volRow button{font-size:20px}}
+#gauges{display:flex;justify-content:space-between;margin:19px 0}#gauges div{background:#172739;border-radius:14px;width:32%;padding:14px 6px;text-align:center;color:#b1c1d1}#gauges b{display:block;font-size:6vw;color:var(--blue)}
+#adapter{background:#263448;border:none;border-radius:12px;color:white;min-height:46px;max-width:100%;padding:10px}#elmButton{background:var(--blue);color:#0e2234}
+#volRow{width:49%}
+#remoteReturn{color:var(--blue)}
+#remoteReturn span{font-size:22px}
+body.tinted #frame{background:radial-gradient(ellipse at 16% 20%,var(--haze),#090e14 74%)}
+body.tinted.lite #frame{background:#0d1218}
+body.tinted #music{background:linear-gradient(125deg,var(--panel),var(--shade));border-color:var(--edge)}
+body.tinted.lite #music{background:var(--panel)}
+body.tinted .tile{background:var(--tile)}
+body.tinted .tile:first-child,body.tinted #play,body.tinted #elmButton{background:var(--key);color:var(--onKey)}
+body.tinted .tile:first-child svg{color:inherit}
+body.tinted #artist,body.tinted #date{color:#e0e5eb}
+@media(orientation:portrait){#volRow{width:95%}footer{justify-content:space-evenly}footer>button{font-size:14px;min-width:40%}}
+@media(max-width:700px) and (orientation:landscape){footer button{font-size:12px}#volRow{width:43%}}
+#volRow button{min-width:44px;min-height:48px;padding:0;flex:0 0 44px;font-size:26px}
+#vol{margin:0 2px;min-width:0;height:48px;flex:1 1 0;width:0;touch-action:none;-webkit-appearance:none;background:transparent}
+#vol::-webkit-slider-runnable-track{height:9px;border-radius:10px;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--fill,0%),#ffffff36 var(--fill,0%),#ffffff36 100%)}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:23px;height:23px;margin-top:-7px;background:var(--blue);box-shadow:0 1px 5px #0007;border-radius:50%}
+#level{font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+@media(orientation:portrait){
+ #volRow{width:100%;flex:0 0 100%;margin-bottom:3px}
+ #volRow button{min-width:44px;background:#ffffff0a;border-radius:14px;min-height:46px}
+ #vol{margin:0 7px;height:52px}
+ footer{padding-bottom:8px}
+}
+.noteTools,.noteCard{display:flex;align-items:center;justify-content:space-between}
+.noteTools{min-height:52px}.noteHint{display:block;margin:2px 0 14px}
+#clearNotes{background:#ffffff0d;color:var(--blue);font-weight:bold;font-size:14px}
+.noteWrap{touch-action:pan-y;user-select:none;border-radius:14px;overflow:hidden;background:#843335;margin:9px 0}
+.noteCard{background:#192635;border-radius:14px}
+.noteOpen{display:block;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;font-weight:bold;line-height:1.32;padding:15px;touch-action:pan-y}
+.noteOpen p{margin:6px 0 0;font-weight:400;font-size:14px}
+.noteDelete{font-size:24px;width:48px;min-height:52px;color:#c0d0dd}
+.noteOpen:active{transform:none;opacity:1}
+#receiver{max-width:1060px;margin:auto}
+#receiver button,#receiver select,#rxNumber{font-size:16px;min-height:48px;background:#233548;color:white;border:0;border-radius:13px;padding:10px;min-width:0}
+#receiver button:disabled{opacity:.5}
+.rxBar,#rxDial{display:flex;align-items:center;flex-wrap:wrap;margin:12px -3px}
+.rxBar>*,#rxDial>*{margin:3px}
+#rxDevice,#rxNumber{flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis}
+#rxNumber{width:100px;user-select:text}
+#receiver p,#receiver small{color:#b7cadb;font-size:14px;line-height:1.45;margin:8px 0}
+.rxCards{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px}
+.rxCards section{min-width:0;background:#172432;border:1px solid var(--line);border-radius:20px;padding:16px}
+#receiver section>small:first-child{color:var(--blue);letter-spacing:2px;font-weight:bold}
+#receiver h3{margin:5px 0 13px;font-size:21px}
+#receiver .rxLink{width:100%;color:var(--blue)}
+#receiver .rxLink.linked,#receiver #rxCall,#receiver #rxAccept{background:#22483f;color:#91f5cf}
+#receiver #rxEnd{color:#ffb7ba;background:#542934}
+#rxKeys{margin:15px 0}
+#rxKeys button{width:23%;height:48px}
+@media(max-width:690px){.rxCards{grid-template-columns:1fr}.head b{font-size:16px}#receiver .rxBar button{font-size:14px}}
+#receiver #rxShow{background:var(--blue);color:#091721;font-weight:bold;padding:12px 16px}
+#rxLocal{flex:1;min-width:130px;overflow-wrap:anywhere;padding:5px 0}
+#rxLocal b,#rxLocal small{display:block}
+#rxLocal small{margin:4px 0}
+#rxLocal .on{color:#91f5cf}
+#rxStatus{overflow-wrap:anywhere}#receiver #rxAccess{display:block;width:100%;margin-top:8px;color:var(--blue);font-size:14px}</style></head><body>
+<div id=frame><header><b><i>//</i><span id=carName></span></b><div><button data-icon=bell onclick="notifications()" aria-label="Bildirimler"></button><button data-icon=adjust onclick="options()" aria-label="Ayarlar"></button></div></header>
+<main><div id=side><div id=clockBox><div id=clock></div><div id=date></div></div>
+<div id=music><button id=meta onclick="openMusic()"><div id=artbox><img id=cover hidden alt=""><svg id=disc viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/><path d="M9 18V5l12-3v13M9 9l12-3"/></svg></div><div id=lines><small id=source>MEDYA</small><b id=title>Müzik seç</b><span id=artist>Oynatıcıyı aç</span></div></button>
+<div class=transport><button data-icon=prev aria-label="Önceki" onclick="Desk.media(88)"></button><button id=play aria-label="Çal veya duraklat" onclick="Desk.media(85)"></button><button data-icon=next aria-label="Sonraki" onclick="Desk.media(87)"></button></div></div></div>
+<div id=tiles></div></main>
+<footer><button data-icon=grid onclick="drawer(-1)">Uygulamalar</button><div id=volRow><button aria-label="Ses azalt" onclick="bump(-1)">−</button><input id=vol aria-label="Medya sesi" type=range min=0 max=100 value=0><button aria-label="Ses artır" onclick="bump(1)">+</button><b id=level>0</b></div><button data-icon=folder onclick="Desk.action('files')">USB / SD</button></footer>
+</div>
+<div id=panel hidden><div class=head><button onclick="goBack()" id=backBtn>‹ Geri</button><b id=heading></b><button onclick="front()">Kapat</button></div>
+<div id=apps hidden><input type=text id=search placeholder="Uygulama ara" autocomplete=off><div id=grid></div><div class=row><button onclick="page(-1)">‹ Önceki</button><small id=count></small><button onclick="page(1)">Sonraki ›</button></div></div>
+<div id=receiver hidden>
+<div class=rxBar><div id=rxLocal><b id=rxName>Bu tablet</b><small id=rxVisible></small></div><button id=rxShow onclick="Receiver.discover()">Görünür ol · 2 dk</button></div>
+<div class=rxBar><select id=rxDevice aria-label="Eşleşmiş telefon" onchange="rxPick()"></select><button onclick="rxOpen()">Yenile</button></div>
+<p id=rxStatus></p>
+<div class=rxCards>
+<section><small>01　/　A2DP</small><h3>Bluetooth müzik</h3>
+<button class=rxLink id=rxMusic onclick="rxLink(0)">Kontrol ediliyor</button>
+<div class=transport id=rxKeys><button data-icon=prev aria-label="Önceki" onclick="rxDo('key','76')"></button><button data-icon=play aria-label="Çal" onclick="rxDo('key','68')"></button><button data-icon=pause aria-label="Duraklat" onclick="rxDo('key','70')"></button><button data-icon=next aria-label="Sonraki" onclick="rxDo('key','75')"></button></div>
+<small id=rxRemote></small><button id=rxAccess hidden onclick="Desk.action('access')">Müzik kontrolü için bildirim erişimini kontrol et</button></section>
+<section><small>02　/　HFP</small><h3>Telefon görüşmesi</h3>
+<button class=rxLink id=rxPhone onclick="rxLink(2)">Kontrol ediliyor</button>
+<div id=rxDial><input type=tel id=rxNumber placeholder="Telefon numarası" maxlength=24 autocomplete=off aria-label="Telefon numarası"><button id=rxCall onclick="rxDialNow()">Ara</button></div>
+<div id=rxIn hidden><p id=rxWho></p><button id=rxAccept onclick="rxDo('answer')">Yanıtla</button> <button id=rxEnd onclick="rxDo(this.value)">Bitir</button></div>
+<small id=rxInfo></small></section></div>
+</div>
+<div id=engine hidden>
+<div id=gauges><div><b id=rpm>—</b>dev/dk</div><div><b id=pace>—</b>km/sa</div><div><b id=cool>—</b>Su °C</div></div>
+<p id=elmState></p><select id=adapter aria-label="ELM327 adaptörü"></select>
+<button id=elmButton onclick="connectElm()">Bağlan</button><button onclick="Desk.action('bt')">Bluetooth</button><button onclick="Obd.devices()">Yenile</button>
+<p>Yalnızca eşleştirdiğin klasik Bluetooth ELM327 adaptörünü seç. Motor verileri bu ekran açıkken okunur. Desteklenmeyen değerler boş kalır.</p>
+<button class=item onclick="externalObd()">OBD uygulamasını aç veya seç</button></div>
+<div id=letters hidden></div>
+<div id=opts hidden>
+<button class=item id=remoteReturn onclick="front();Desk.action('remote')">131 kumandasına dön <span>›</span></button>
+<button class=item onclick="rxOpen()">Bluetooth alıcı <span>›</span></button><h3>Sistem</h3><div class=tools id=tools></div>
+<button id=defaultHome class=item onclick="Desk.action('home')">Varsayılan ana ekranı seç</button>
+<button class=item onclick="Desk.action('access')">Şarkı bilgisi ve bildirim erişimi</button>
+<button class=item onclick="Desk.action('exit')">Launcher’dan çık / ana ekranı değiştir</button>
+<h3>Ekran</h3><label class=setting>Kapak rengine uyumlu tema<input type=checkbox id=albumTheme onchange="Desk.albumTheme(this.checked);paintAlbum()"></label><label class=setting>Hafif mod<input type=checkbox id=lite onchange="display()"></label><label class=setting>Ekranı açık tut<input type=checkbox id=wake onchange="display()"></label>
+<label class=setting>Parlaklık<input type=range min=5 max=100 id=bright oninput="display()"></label><button class=item onclick="$('bright').value=5;display()">Sistem parlaklığını kullan</button>
+<h3>Araç adı</h3><input id=name type=text maxlength=26 onchange="save()" placeholder="Focus MK1">
+<h3>Altı kısayolu düzenle</h3><p>Bir kutuya basılı tutarak da uygulama atayabilirsin.</p><div id=edit></div>
+<button class=item onclick="resetPins()">Varsayılan kısayolları geri yükle</button>
+</div></div><div hidden id=tip></div>
+<script>
+// All radio packets and stored EQ points remain in native units.
+const Scale45=(()=>{
+ let max=0,key='',map=[]
+ function load(m,data=''){
+  if(max===m&&key===data)return
+  max=m;key=data
+  map=Array.from({length:101},(_,i)=>i===0?0:i===100?m:Math.min(Math.max(1,m-1),Math.max(1,Math.round(i*m/100))))
+  try{
+   let a=JSON.parse(data)
+   if(a.m!==m||!Array.isArray(a.t)||a.t.length!==101||a.t[0]!==0||a.t[100]!==m||
+     a.t.some((v,i)=>!Number.isInteger(v)||v<0||v>m||i&&v<a.t[i-1]))return
+   map=a.t
+  }catch(_){}
+ }
+ function ui(v){
+  if(v<=0)return v
+  if(v>=max)return 100
+  if(v<=map[1])return 1
+  if(v===map[50])return 50
+  let k=1
+  for(let i=2;i<100;i++)if(Math.abs(map[i]-v)<Math.abs(map[k]-v)||map[i]===map[k]&&Math.abs(i-v*100/max)<Math.abs(k-v*100/max))k=i
+  return k
+ }
+ function value(i){return map[Math.min(100,Math.max(0,Math.round(i)))]}
+ function step(v,d){
+  let n=value(ui(v)+d)
+  return Math.max(0,Math.min(max,d>0?Math.max(v+1,n):Math.min(v-1,n)))
+ }
+ function fit(samples,m){
+  // Reject noisy, flat or non-monotonic measurements. No extrapolated boost above the test ceiling.
+  let pts=[]
+  for(let [x,y] of samples){
+   if(!Number.isFinite(y))continue
+   let last=pts[pts.length-1]
+   if(last&&y<last[1]-2)return ''
+   if(!last||y>=last[1]+.8)pts.push([x,y])
+  }
+  if(pts.length<3)return ''
+  let [first,lo]=pts[0],[last,hi]=pts[pts.length-1]
+  if(first>m*.25||hi-lo<6)return ''
+  let end=Math.round(last*100/m),t=[0],j=1
+  if(end<4)return ''
+  let gap=m>=100&&last-first>=end-1?1:0
+  for(let i=1;i<=end;i++){
+   let db=lo+(hi-lo)*(i-1)/(end-1)
+   while(j<pts.length-1&&pts[j][1]<db)j++
+   let [x,y]=pts[j-1],[u,w]=pts[j]
+   let n=Math.round(x+(u-x)*(db-y)/(w-y))
+   t.push(Math.min(last-(end-i)*gap,Math.max(t[i-1]+gap,n)))
+  }
+  for(let i=end+1;i<=100;i++)t.push(Math.round(last+(m-last)*(i-end)/(100-end)))
+  return JSON.stringify({m,t})
+ }
+ return {load,ui,value,step,fit}
+})()
+
+const $=id=>document.getElementById(id)
+const glyph={
+ bell:'M5 11a7 7 0 1 1 14 0v4l2 3H3l2-3zM10 21h4',
+ adjust:'M3 6h7m4 0h7M3 18h12m4 0h2M10 3h4v6h-4zM15 15h4v6h-4z',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ folder:'M2 5h8l2 3h10v12H2z',
+ car:'M3 17v-5l3-7h12l3 7v5H3zM3 12h18M6 15h1m10 0h1M5 17v3m14-3v3',
+ map:'M3 4l6 2 6-2 6 2v14l-6-2-6 2-6-2zM9 6v14M15 4v14',
+ note:'M9 18a3 3 0 1 1-3-3h3V5l12-3v12a3 3 0 1 1-3-3h3M9 9l12-3',
+ phone:'M5 3h4l1 5-3 2q2 5 7 7l2-3 5 1v4q0 3-5 2Q5 18 3 8q-1-5 2-5z',
+ radio:'M3 7h18v13H3zM3 7l15-5M6 11h5m-5 4h3M18 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ link:'M2 4h20v13H2zM7 21h10m-5-4v4M8 13l4-6 4 6',
+ gauge:'M3 18a10 10 0 1 1 18 0H3zM12 15l5-6M6 12h1M12 7v1',
+ prev:'M5 5h3v14H5zM19 5L8 12l11 7z',next:'M16 5h3v14h-3zM5 5l11 7-11 7z',
+ play:'M6 3l15 9-15 9z',pause:'M5 4h5v16H5zM14 4h5v16h-5z'
+}
+function icon(k){return '<svg viewBox="0 0 24 24"><path d="'+glyph[k]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
+const profile=JSON.parse(Desk.profile())
+let pins=JSON.parse(profile[3]),apps=[],slot=-1,index=0,screen='',prev='',granted=false,sliding=false,oldSong='',hold,timer,armed=0
+const slots=[['Navigasyon','map',['com.google.android.apps.maps','com.waze','ru.yandex.yandexnavi'],'maps'],['Müzik','note',['com.google.android.apps.youtube.music','com.spotify.music']],['Telefon','phone',[],'dial'],['FM radyo','radio',[]],['Android Auto','link',['gb.xxy.hr','gb.xxy.trial']],['OBD2','gauge',['org.prowl.torque','org.prowl.torquefree','com.ovz.carscanner']]]
+function button(box,label,click){
+ let b=document.createElement('button');b.textContent=label;b.onclick=click;$(box).appendChild(b);return b
+}
+function toast(text){clearTimeout(timer);$('tip').hidden=false;$('tip').textContent=text;timer=setTimeout(()=>$('tip').hidden=true,2400)}
+function clock(){
+ let d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)
+ $('date').innerHTML=d.toLocaleDateString('tr-TR',{weekday:'long'})+'<br>'+d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})
+}
+function display(){
+ let light=+$('bright').value
+ document.body.classList.toggle('lite',$('lite').checked)
+ Desk.display($('lite').checked,$('wake').checked,light===5?-1:light)
+}
+function save(){
+ let name=$('name').value.trim()||'Focus MK1';$('carName').textContent=name;Desk.save(JSON.stringify(pins),name);drawTiles()
+}
+function panel(k,title){
+ if(screen==='receiver'){Receiver.close();$('rxNumber').value='';$('rxWho').textContent=''}prev=screen;screen=k;$('panel').hidden=false
+ ;['apps','letters','opts','engine','receiver'].forEach(x=>$(x).hidden=k!==x)
+ $('heading').textContent=title;$('panel').scrollTop=0
+}
+function front(){if(screen==='receiver'){Receiver.close();$('rxNumber').value='';$('rxWho').textContent=''}if(screen==='engine')obdStopped();screen=prev='';$('panel').hidden=true;$('search').blur();$('letters').textContent=''}
+function goBack(){if(!screen)return false;if(screen==='apps'&&prev==='opts')options();else front();return true}
+function updateDefault(on){$('defaultHome').textContent=on?'Varsayılan ana ekranı değiştir':'Varsayılan Launcher olarak seç'}
+function resolve(i){
+ if(pins[i])return apps.find(a=>a[0]===pins[i][0])
+ for(let pkg of slots[i][2]){let row=apps.find(a=>a[0].split('/')[0]===pkg);if(row)return row}
+}
+let reading=false
+function obdStatus(s){reading=false;$('elmState').textContent=s;$('elmButton').textContent='Bağlan';$('adapter').disabled=false;['rpm','pace','cool'].forEach(i=>$(i).textContent='—')}
+function obdStopped(){if(reading){Obd.disconnect();obdStatus('Bağlantı kapalı')}}
+function obdList(rows){
+ if(screen!=='engine')return
+ obdStopped();$('adapter').textContent='';$('adapter').add(new Option('ELM327 seç…',''))
+ rows.forEach(a=>$('adapter').add(new Option(a[1],a[0])))
+ obdStatus(rows.length?'Adaptörü seçip bağlan':'Bluetooth ayarlarından adaptörü eşleştir')
+}
+function connectElm(){
+ if(reading){obdStopped();return}
+ let id=$('adapter').value;if(!id)return toast('Önce adaptörü seç')
+ reading=true;$('adapter').disabled=true;$('elmButton').textContent='Bağı kes';$('elmState').textContent='Araç protokolü aranıyor…';Obd.start(id)
+}
+function obdData(a,b,c){
+ if(!reading)return
+ $('elmState').textContent='ELM327 · Canlı okuma'
+ ;[a,b,c].forEach((v,i)=>$(['rpm','pace','cool'][i]).textContent=v===-999?'—':v)
+}
+function externalObd(){obdStopped();let row=resolve(5);if(row)Desk.open(row[0]);else drawer(5)}
+let rxAddr='',rxStates=[],rxRows='',rxCalling=false
+function rxControlError(){
+ if(screen==='receiver')$('rxAccess').hidden=false
+}
+function rxOpen(){
+ $('rxAccess').hidden=true
+ panel('receiver','Bluetooth alıcı')
+ rxError('Bluetooth profilleri kontrol ediliyor…')
+ Receiver.open()
+}
+function rxResume(){rxError('Bağlantı kontrol ediliyor…');Receiver.resume()}
+function rxPick(){
+ let a=$('rxDevice').value
+ $('rxNumber').value=''
+ rxPaint('',[-1,-1,-1],-1,'')
+ if(a)Receiver.choose(a)
+}
+function rxError(s){
+ if(screen!=='receiver')return
+ $('rxName').textContent='Bu tablet';$('rxVisible').textContent='Görünürlük kontrol edilmedi';$('rxVisible').className='';$('rxShow').disabled=false;$('rxShow').textContent='Görünür ol · 2 dk'
+ rxRows='';$('rxDevice').textContent='';$('rxDevice').add(new Option('Telefon seç',''))
+ rxPaint('',[-1,-1,-1],-1,'');$('rxStatus').textContent=s
+}
+function rxUpdate(rows,addr,states,c,n,local='',visible=false,trackInfo=''){
+ if(screen!=='receiver')return
+ $('rxName').textContent=local||'Bu tablet'
+ $('rxVisible').textContent=visible?'Görünür · Telefonun Bluetooth listesinden bu adı seç.':'Yeni eşleştirme için tableti görünür yap.'
+ $('rxVisible').className=visible?'on':''
+ $('rxShow').disabled=visible;$('rxShow').textContent=visible?'Görünür':'Görünür ol · 2 dk'
+ rows.sort((a,b)=>a[0].localeCompare(b[0]))
+ let key=JSON.stringify(rows)
+ if(key!==rxRows){
+  rxRows=key;let el=$('rxDevice');el.textContent=''
+  el.add(new Option('Telefon seç',''));el.options[0].disabled=true
+  rows.forEach(r=>el.add(new Option(r[1],r[0])))
+ }
+ if(!rows.some(r=>r[0]===addr))addr=''
+ $('rxDevice').value=addr
+ $('rxStatus').textContent=states[0]<0?'Android müzik alıcısı profilini göstermiyor. Telefonda bu cihaz için Medya sesi seçeneğini kontrol et.':!rows.length?'Eşleştirme kodunu her iki cihazda onayla.':!addr?'Listeden eşleşmiş telefonunu seç.':states[0]===2?(trackInfo||'Bluetooth müzik bağlantısı etkin.'):'Telefonda bu tablet için Medya sesi seçeneğini aç.'
+ rxPaint(addr,states,c,n)
+}
+function rxPaint(a,s,c,n){
+ rxAddr=a;rxStates=s
+ ;[0,2].forEach(i=>{
+  let b=$(i?'rxPhone':'rxMusic'),v=s[i]
+  b.disabled=!a||!(v===0||v===2)
+  b.classList.toggle('linked',!!a&&v===2)
+  b.textContent=v===-4?'HFP etkin · Cihaz belirsiz':v===-3?'Durum okunamadı':v===-2?'Erişim kısıtlı':v<0?'Profil görünmüyor':!a?'Telefon seç':['Bağlan','Bağlanıyor…','Bağlı · Bağlantıyı kes','Ayrılıyor…'][v]
+ })
+ if(!a||s[1]!==2)$('rxAccess').hidden=true
+ let keys=!!a&&s[1]===2,phone=!!a&&s[2]===2,incoming=c===4||c===5
+ for(let b of $('rxKeys').children)b.disabled=!keys
+ $('rxRemote').textContent=keys?'AVRCP bağlı':'Uzaktan kontrol için AVRCP bağlantısı gerekir.'
+ $('rxIn').hidden=!phone||c<0;$('rxDial').hidden=phone&&c>=0
+ $('rxNumber').disabled=!phone;$('rxCall').disabled=!phone||rxCalling
+ $('rxWho').textContent=c>=0?(['Görüşme','Beklemede','Aranıyor','Çalıyor','Gelen arama','Bekleyen çağrı','Beklemede','Bitti'][c]||'Çağrı')+' '+n:''
+ $('rxAccept').hidden=!incoming
+ $('rxEnd').textContent=incoming?'Reddet':'Bitir';$('rxEnd').value=incoming?'reject':'end'
+ $('rxInfo').textContent=!a?'Telefon seç.':s[2]===-4?'Android hangi telefonun bağlı olduğunu doğrulamadı.':s[2]===-2?'Android HFP bağlantı bilgisine erişimi engelledi.':s[2]===-3?'Telefon bağlantısı sorgulanamadı. Yenile’ye dokun.':s[2]===-1?'HFP servisine erişilemiyor.':phone&&c===-2?'Arama durumu okunamıyor.':'Arama seçtiğin telefonun hattından yapılır.'
+}
+function rxDo(cmd,arg=''){if(rxAddr)Receiver.command(rxAddr,cmd,arg)}
+function rxLink(i){rxDo(i?'phone':'music',rxStates[i]===2?'disconnect':'connect')}
+function rxDialNow(){
+ let num=$('rxNumber').value.replace(/[ ()-]/g,'')
+ if(!/^[+]?[0-9]{5,15}$/.test(num)){toast('Geçerli bir telefon numarası gir');return}
+ if(rxCalling||!rxAddr||rxStates[2]!==2)return
+ rxCalling=true;$('rxCall').disabled=true;rxDo('dial',num)
+ setTimeout(()=>{rxCalling=false;$('rxCall').disabled=!rxAddr||rxStates[2]!==2},3200)
+}
+function openSlot(i){if(i===2&&!pins[2]){rxOpen();return}
+ if(i===5&&!pins[5]){panel('engine','Motor verileri');obdStatus('Adaptörleri kontrol et');Obd.devices();return}
+ let a=resolve(i);if(a){Desk.open(a[0]);return}
+ if(!pins[i]&&slots[i][3]){Desk.action(slots[i][3]);return}
+ drawer(i);toast('Bu kutu için uygulama seç')
+}
+function drawTiles(){
+ $('tiles').textContent='';$('edit').textContent=''
+ slots.forEach((s,i)=>{
+  let held=false,title=pins[i]?pins[i][1]:s[0]
+  let b=button('tiles','',()=>{if(!held)openSlot(i);held=false})
+  b.className='tile';b.innerHTML=icon(s[1])+'<span></span>';b.lastChild.textContent=title
+  b.onpointerdown=()=>{held=false;clearTimeout(hold);hold=setTimeout(()=>{held=true;drawer(i)},600)}
+  b.onpointerleave=b.onpointerup=b.onpointercancel=()=>clearTimeout(hold)
+  b.oncontextmenu=e=>e.preventDefault()
+  button('edit',(i+1)+'   '+title+'   ›',()=>drawer(i)).className='item'
+ })
+}
+function resetPins(){if(Date.now()-armed>4000){armed=Date.now();toast('Sıfırlamak için tekrar dokun');return}pins={};save()}
+function options(){panel('opts','Ayarlar')}
+function notifications(){panel('letters','Bildirimler');Desk.notifications()}
+let noteTimer,confirmTimer
+function inbox(rows,ok){
+ if(screen!=='letters')return
+ let scroll=$('panel').scrollTop
+ const list=$('letters')
+ list.textContent='';clearTimeout(noteTimer);clearTimeout(confirmTimer)
+ if(!ok){button('letters','Bildirim erişimi ver',()=>Desk.action('access')).className='item';return}
+ if(!rows.length){list.textContent='Silinebilir bildirim yok';return}
+ let ids=rows.filter(a=>a[3]).map(a=>a[0])
+ const bar=document.createElement('div');bar.className='noteTools'
+ const count=document.createElement('small');count.textContent=rows.length+' bildirim';bar.appendChild(count)
+ const clear=document.createElement('button');clear.id='clearNotes';clear.textContent='Tümünü temizle';clear.hidden=!ids.length
+ let armed=false
+ clear.onclick=()=>{
+  if(armed){clear.disabled=true;Desk.dismissNotes(JSON.stringify(ids));return}
+  armed=true;clear.textContent='Onayla ('+ids.length+')'
+  confirmTimer=setTimeout(()=>{armed=false;clear.textContent='Tümünü temizle'},3500)
+ }
+ bar.appendChild(clear);list.appendChild(bar)
+ if(ids.length){let hint=document.createElement('small');hint.className='noteHint';hint.textContent='Sağa veya sola kaydırarak telefondan da kaldırabilirsin.';list.appendChild(hint)}
+ rows.forEach(a=>{
+  const wrap=document.createElement('div');wrap.className='noteWrap'
+  const card=document.createElement('div');card.className='noteCard'
+  let block=false,removed=false,down=null,dx=0
+  const body=document.createElement('button');body.className='noteOpen';body.textContent=a[1]
+  body.onclick=()=>{if(!block&&!removed)Desk.note(a[0])}
+  if(a[2]){let text=document.createElement('p');text.textContent=a[2];body.appendChild(text)}
+  card.appendChild(body);wrap.appendChild(card);list.appendChild(wrap)
+  if(!a[3])return
+  function dismiss(sign){
+   if(removed)return
+   removed=true;card.style.transition='transform .16s ease-out'
+   card.style.transform='translateX('+sign*105+'%)'
+   Desk.dismissNotes(JSON.stringify([a[0]]))
+  }
+  const x=document.createElement('button');x.className='noteDelete';x.textContent='×';x.setAttribute('aria-label','Bildirimi sil')
+  x.onclick=()=>dismiss(1);card.appendChild(x)
+  card.onpointerdown=e=>{
+   if(removed||!e.isPrimary||e.button!==0)return
+   block=false;dx=0;down=[e.clientX,e.clientY,e.pointerId];card.style.transition='none'
+   if(e.target.closest(".noteDelete")){down=null;return}
+  }
+  card.onpointermove=e=>{
+   if(!down||e.pointerId!==down[2])return
+   let d=e.clientX-down[0],dy=e.clientY-down[1]
+   if(!block&&Math.abs(dy)>9&&Math.abs(dy)>Math.abs(d)){down=null;block=true;return}
+   if(!block&&Math.abs(d)<10)return
+   if(!block)try{card.setPointerCapture(e.pointerId)}catch(_){}
+   block=true;dx=d;card.style.transform='translateX('+dx+'px)'
+  }
+  function end(e,cancel){
+   if(!down||e.pointerId!==down[2])return
+   dx=cancel?dx:e.clientX-down[0];down=null
+   if(!cancel&&Math.abs(dx)>=Math.min(72,wrap.clientWidth*.18)){dismiss(Math.sign(dx));return}
+   card.style.transition='transform .15s';card.style.transform='translateX(0)'
+  }
+  card.onpointerup=e=>end(e,false)
+  card.onpointercancel=e=>end(e,true);card.onlostpointercapture=e=>{if(e.target===card)end(e,true)}
+ })
+ $('panel').scrollTop=scroll
+}
+function listApps(rows){apps=rows.sort((a,b)=>a[1].localeCompare(b[1],'tr'));if(screen==='apps')page(0)}
+function drawer(i){
+ slot=i;index=0;$('search').value='';panel('apps',i<0?'Uygulamalar':'Kısayol seç');page(0);Desk.load()
+}
+function page(delta){
+ let q=$('search').value.toLocaleLowerCase('tr'),rows=apps.filter(a=>a[1].toLocaleLowerCase('tr').includes(q)),pages=Math.max(1,Math.ceil(rows.length/12))
+ index=Math.max(0,Math.min(pages-1,index+delta));$('count').textContent=(index+1)+' / '+pages
+ let list=rows.slice(index*12,index*12+12);$('grid').textContent=''
+ list.forEach(a=>{
+  let b=button('grid','',()=>{if(slot<0)Desk.open(a[0]);else{pins[slot]=a;save();front()}})
+  let im=document.createElement('img');im.dataset.key=a[0];im.alt='';b.appendChild(im)
+  let text=document.createElement('span');text.textContent=a[1];b.appendChild(text)
+ })
+ if(!list.length)$('grid').textContent='Uygulama bulunamadı'
+ Desk.icons(JSON.stringify(list.map(a=>a[0])))
+}
+function icons(rows){for(let img of $('grid').querySelectorAll('img')){let a=rows.find(v=>v[0]===img.dataset.key);if(a&&a[1])img.src=a[1]}}
+function openMusic(){openSlot(1)}
+$('albumTheme').checked=profile[5]!==false
+let albumColor=''
+function coverColor(img){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=80
+ const g=canvas.getContext('2d');g.drawImage(img,0,0,80,80)
+ const data=g.getImageData(0,0,80,80).data
+ const bins=Array.from({length:24},()=>[0,0,0,0])
+ for(let i=0;i<data.length;i+=4){
+  const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),d=hi-Math.min(r,g,b)
+  if(hi<60||d<25||data[i+3]<100)continue
+  const hue=hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d
+  const j=(Math.round(hue*4)+24)%24,w=(d/hi)**3*(hi/255)**1.8
+  for(const t of [-1,0,1]){
+   const v=bins[(j+t+24)%24],weight=w*(t?.28:1)
+   v[0]+=weight;v[1]+=weight*r;v[2]+=weight*g;v[3]+=weight*b
+  }
+ }
+ const [score,...sums]=bins.sort((a,b)=>b[0]-a[0])[0]
+ const rgb=score>1?sums.map(x=>Math.round(42+208*x/Math.max(...sums))):[225,226,231]
+ return '#'+rgb.map(x=>x.toString(16).padStart(2,'0')).join('')
+}
+function paintAlbum(){
+ const on=!!albumColor&&$('albumTheme').checked
+ document.body.classList.toggle('tinted',on)
+ const style=document.documentElement.style
+ if(!on){style.removeProperty('--blue');style.removeProperty('--key');return}
+ const rgb=[1,3,5].map(i=>parseInt(albumColor.slice(i,i+2),16))
+ function mix(base,f){return 'rgb('+rgb.map((v,i)=>Math.round(v*f+base[i]*(1-f))).join(',')+')'}
+ style.setProperty('--key',albumColor)
+ const luminance=rgb.reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*Math.pow((v/255+.055)/1.055,2.4),0)
+ style.setProperty('--onKey',luminance>.18?'#06080a':'#fff')
+ style.setProperty('--blue',mix([255,255,255],.62))
+ style.setProperty('--haze',mix([11,16,22],.19))
+ style.setProperty('--panel',mix([16,23,31],.23))
+ style.setProperty('--shade',mix([12,17,25],.07))
+ style.setProperty('--edge',mix([21,27,36],.35))
+ style.setProperty('--tile',mix([20,28,38],.045))
+}
+$('cover').onload=function(){
+ if(!this.getAttribute('src')||this.hidden)return
+ try{albumColor=coverColor(this)}catch(e){albumColor=''}
+ paintAlbum()
+}
+$('cover').onerror=function(){this.hidden=true;$('disc').hidden=false;albumColor='';paintAlbum()}
+function track(title,artist,name,cover,ok){
+ granted=ok;$('source').textContent=name||'MEDYA';$('title').textContent=title||'Müzik seç'
+ $('artist').textContent=artist||(ok?'Oynatıcıyı aç':'Şarkı bilgisi için ayarlardan izin ver')
+ const identity=JSON.stringify([name,title,artist])
+ if(cover||oldSong!==identity){
+  if(!cover){albumColor='';paintAlbum()}
+  $('cover').hidden=!cover;$('disc').hidden=!!cover
+  if(cover)$('cover').src=cover;else $('cover').removeAttribute('src')
+ }
+ oldSong=identity
+}
+function fillVolume(){let el=$('vol');el.style.setProperty('--fill',(100*el.value/Math.max(1,el.max))+'%')}
+let device45=0
+function sound(v,max,play){
+ if(max<=0)return
+ device45=v
+ Scale45.load(max,Desk.activeScale?Desk.activeScale():'')
+ v=Scale45.ui(v);max=100
+ if(!sliding){$('vol').max=max;$('vol').value=v;$('level').textContent=v;fillVolume()}
+ $('play').innerHTML=icon(play?'pause':'play')
+}
+function bump(delta){let v=$('vol');device45=Scale45.step(device45,delta);v.value=Scale45.ui(device45);$('level').textContent=v.value;fillVolume();Desk.volume(device45)}
+$('vol').oninput=e=>{sliding=true;$('level').textContent=e.target.value;fillVolume()}
+$('vol').onchange=e=>{sliding=false;device45=Scale45.value(+e.target.value);Desk.volume(device45)}
+$('vol').onpointercancel=()=>sliding=false
+$('search').oninput=()=>{index=0;page(0)}
+;[['wifi','Wi-Fi'],['bt','Bluetooth'],['gps','Konum'],['settings','Android']].forEach(a=>button('tools',a[1],()=>Desk.action(a[0])))
+$('lite').checked=profile[0];$('wake').checked=profile[1];$('bright').value=Math.max(5,profile[2])
+$('name').value=$('carName').textContent=profile[4]
+document.body.classList.toggle('lite',profile[0]);clock();setInterval(clock,10000);drawTiles();sound(0,15,false);Desk.load()
+</script></body></html>

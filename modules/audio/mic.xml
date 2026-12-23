@@ -1,0 +1,4 @@
+            <keys_and_values StreamType="PAL_STREAM_LOOPBACK" SubType="PAL_STREAM_LOOPBACK_HFP_TX">
+                <graph_kv key="0xA3000000" value="0xA3000004"/>
+                <graph_kv key="0xAD000000" value="0xAD000006"/>
+            </keys_and_values>

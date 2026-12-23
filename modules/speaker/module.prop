@@ -1,0 +1,6 @@
+id=ma131split
+name=131 HFP • Ayrı Bluetooth çıkışı
+version=2.2
+versionCode=22
+author=131 Performance
+description=haotian 308 • 1.6 yanında tek açılış. Geçici Mi ACDB kopyası kullanır. Bluetooth kapalıyken yeniden başlat. Termux ile check.sh çalıştır.

@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tr.ma.pocorelay" android:versionCode="30" android:versionName="3.0">
+<uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
+<application android:label="POCO HFP Otomatik Ses" android:allowBackup="false" android:hasCode="true">
+<meta-data android:name="xposedmodule" android:value="true"/>
+<meta-data android:name="xposedminversion" android:value="93"/>
+<meta-data android:name="xposeddescription" android:value="15 Pro üzerinden başlatılan POCO X3 NFC aramasında HFP sesine izin verir. Yalnız Bluetooth kapsamı."/>
+<meta-data android:name="xposedscope" android:resource="@array/scope"/>
+</application></manifest>

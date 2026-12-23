@@ -1,0 +1,2165 @@
+<!doctype html><html lang=tr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data:"><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+:root{--r:#ff584f;--s:#232427;--dim:#aaaab2;--glow:#ed453a}
+body{margin:0;background:#101114;color:#fafafa;font:15px system-ui,sans-serif}
+body,button{touch-action:manipulation}
+button{border:0;background:none;color:inherit;font:inherit;font-weight:550;min-height:44px;padding:0 10px;cursor:pointer;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:active{opacity:.6;transform:scale(.96)}
+svg{height:24px;width:24px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none}
+header,nav,.row,.panel,.tabs,section,.wrap{display:flex;align-items:center;justify-content:space-between}
+.wrap{flex-direction:column;max-width:550px;margin:auto;height:100vh;min-height:610px;padding:0 5vw}
+header,nav,section,.row,.panel,.tabs{width:100%}
+header{height:8vh;min-height:48px;padding-top:6px}
+.brand{font:bold italic clamp(24px,7vw,40px) Arial;letter-spacing:-2px;transform:skew(-9deg) scaleX(1.18);transform-origin:left;display:flex;align-items:center}
+.brand b{color:var(--r);letter-spacing:0;margin-left:3px}
+.brand small{font:600 italic 10px system-ui;letter-spacing:2.3px;margin-left:12px}
+#link{font-size:13px;min-height:32px;color:#dedee3}
+#link:before{content:'';width:8px;height:8px;border-radius:100%;background:var(--dot,#ffad44)}
+section{display:none;flex-direction:column;flex:1;min-height:0}
+section.visible{display:flex}
+.car{position:relative;width:111%;aspect-ratio:887/364;flex-shrink:0;background:url(design.png) center 23.4% / 100% auto no-repeat;mask-image:linear-gradient(transparent,black 13%,black 87%,transparent);-webkit-mask-image:linear-gradient(transparent,black 13%,black 87%,transparent)}
+.car:after{content:'';position:absolute;inset:0;background:var(--glow);mix-blend-mode:hue;transition:background .45s}
+.car:before{content:'';position:absolute;left:91%;top:57%;width:9%;height:7%;background:linear-gradient(90deg,#fff,transparent);filter:blur(4px);opacity:0;animation:beam 1.3s ease-in-out}
+@keyframes beam{45%{opacity:1}}
+#vol{font:1000 italic min(16vw,8vh)/1 Arial;letter-spacing:-3px;display:inline-block;transform:scaleX(1.14);margin-right:14px}
+.dim,small{color:var(--dim)}
+#read{text-align:center;color:#aaaab2;font-size:14px}
+#read span{font:bold italic 22px Arial}
+#read strong{color:white}
+#read div{margin-top:5px}
+input[type=range]{appearance:none;min-width:0;width:100%;background:transparent;height:42px;margin:0;touch-action:none}
+input::-webkit-slider-runnable-track{height:9px;border-radius:6px;background:linear-gradient(90deg,var(--r) var(--p,0%),#383941 var(--p,0%))}
+input::-webkit-slider-thumb{appearance:none;background:white;height:21px;width:21px;margin-top:-6px;border-radius:50%;box-shadow:0 1px 6px #0006}
+.tabs,.panel,.box{background:linear-gradient(115deg,#252629,#1c1d20);border:1px solid #ffffff13;border-radius:18px;padding:12px}
+.tabs{border-radius:32px;padding:4px}
+.tabs button{flex:1;padding:0;min-height:38px}
+.on,.primary{background:var(--r);color:white}
+#media{justify-content:center;gap:11vw}
+#play{border-radius:100%;height:min(8vh,17vw);width:min(8vh,17vw);background:white;color:black}
+#media svg{fill:currentColor;stroke:none;width:28px;height:28px}
+.panel{padding:4px 10px;min-height:51px}
+.panel button{padding:0;font-size:13px}
+.swatches{display:flex;flex:1;justify-content:space-evenly}
+.swatches button{width:14%;min-height:43px}
+.swatches i{display:block;background:var(--c);width:min(4.5vw,22px);aspect-ratio:1;border-radius:100%}
+.sel i{outline:1px solid white;outline-offset:3px}
+nav{height:10vh;min-height:60px;margin-top:1vh;border-top:1px solid #ffffff10}
+nav button{flex:1;flex-direction:column;font-size:12px;color:var(--dim);padding:0;gap:4px}
+nav .chosen,.red{color:var(--r)}
+section:not(#home){overflow:auto;justify-content:start;align-items:stretch;padding:0 0 12px;gap:15px}
+h1{margin:14px 0 3px;font-size:28px;letter-spacing:-1px}
+h3,p{margin:6px 0 12px}
+p{font-size:14px;color:#bdbdc6;line-height:1.55}
+.box{padding:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button,.pill{background:#2b2c31;font-size:14px}
+.grid .on{background:var(--r)}
+#palette{grid-template-columns:repeat(2,1fr)}
+#palette button{height:66px;border-radius:15px;justify-content:flex-start;padding-left:16px}
+#palette i{background:var(--c);width:23px;height:23px;border-radius:50%;margin-right:6px}
+#palette .sel{border:1px solid white}
+#toast{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);border-radius:17px;background:white;color:#15151a;font-size:14px;font-weight:600;padding:12px 18px;text-align:center;width:max-content;max-width:86vw;pointer-events:none;opacity:0;transition:.2s}
+#status{font:13px monospace;color:#bbb;overflow-wrap:anywhere;white-space:pre-line}
+#eqs .row{margin-top:8px}
+@media(max-height:690px){.car{max-width:50vh}.panel{min-height:44px}.tabs button{min-height:34px}}
+section:not(#home) .car{width:100%}section:not(#home)>*{flex-shrink:0}section:not(#home){overflow-x:hidden}
+#power{border:1px solid currentColor;font-size:12px;min-height:38px;padding:0 11px;gap:5px;color:#b6bac4;background:#ffffff09}
+#power svg{width:19px}
+#power[data-s="1"]{color:#55e8ad;background:#55e8ad13}
+#power[data-s="0"]{color:#ff6764;background:#ff676416}
+#power[data-s="2"]{color:#ffbf61}
+#link{min-height:40px}#link:after{content:"›";font-size:19px;color:#aaa}
+#link{font-size:12px}
+#palette{gap:7px}#palette button{height:48px;padding-left:12px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:36px;font-weight:650}
+summary:after{content:"＋";color:var(--r);font-size:21px}details[open] summary:after{content:"−"}
+summary::-webkit-details-marker{display:none}
+#order,#pick{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0}
+#pick button,#order button{padding:0;min-height:39px;flex:1;min-width:32px;max-width:48px}
+#pick i,#order i{display:grid;place-items:center;background:var(--c);width:31px;height:31px;border-radius:50%;font:700 13px Arial;color:white;text-shadow:0 1px 3px #111}
+#order i{color:black;background:#eee;border-bottom:5px solid var(--c);border-radius:9px;text-shadow:none}
+#order i{background:var(--c);color:var(--ink);border:none}
+#order:empty:before{content:"Sıran boş";font-size:14px;color:#aaa;padding:8px}
+#seqbox p{margin:10px 0 0}
+#seqbox{padding:12px}
+#seqbox .row button{font-size:13px;min-height:38px}
+#seqbox .row{gap:4px}
+#cycle{width:100%;margin-top:6px}
+#palette button.sel{box-shadow:inset 0 0 0 1px #fff}
+@media(max-width:380px){.brand small{letter-spacing:1px;font-size:9px}.brand{transform:skew(-9deg)}#power{padding:0 6px}}
+[hidden]{display:none!important}
+#anchor{position:relative;width:100%;text-align:center;z-index:5}
+#link{position:relative;z-index:3}
+#link:after{transform:rotate(90deg);transition:.2s}
+#link[aria-expanded=true]:after{transform:rotate(-90deg)}
+#shade{position:fixed;inset:0;background:#0008;z-index:1}
+#drawer{position:absolute;top:100%;width:100%;max-height:63vh;overflow-y:auto;text-align:left;background:#1a1b20;border:1px solid #ffffff20;box-shadow:0 12px 50px #0008;z-index:2;animation:expand .18s ease-out;transform-origin:top}
+@keyframes expand{from{transform:translateY(-6px);opacity:.2}}
+#drawer .row{margin-bottom:6px}
+#drawer details{border-top:1px solid #ffffff18;padding-top:6px}
+#drawer p{font:13px monospace}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sw{--t:#a5a7b2;flex-direction:column;gap:10px;border-radius:18px;padding:13px 15px;background:linear-gradient(125deg,#27292e,#1a1b20);border:1px solid #ffffff15;font-size:16px}
+.sw svg,.sw small{color:var(--t)}
+.sw small{font-size:12px}
+.sw[data-v="1"]{--t:#ff766e;border-color:#ff584f70;background:linear-gradient(130deg,#402224,#21191e)}
+#loud[data-v="1"]{--t:#62e6b2;border-color:#62e6b26b;background:linear-gradient(130deg,#193632,#172023)}
+.sw[data-v="2"]{--t:#ffd472}
+.sw i{width:38px;height:22px;background:#4d4f56;border-radius:20px;padding:3px;display:flex}
+.sw i:before{content:"";width:16px;height:16px;border-radius:50%;background:white;transition:.18s}
+.sw[data-v="1"] i{background:var(--t)}
+.sw[data-v="1"] i:before{transform:translateX(16px)}
+.sw:is([data-v="-1"],[data-v="2"]) i:before{transform:translateX(8px);background:var(--t)}
+#cal{background:#21232a;border-radius:16px;padding:14px;font-size:14px}
+#cal .row{margin-top:12px}
+#adjust{margin-top:-10px;gap:6px}
+#adjust button{font-size:12px;color:#ff938b;padding:0}
+#adjust small{font-size:11px}
+section:nth-of-type(2){gap:11px!important}
+#eqs{padding:8px 15px}
+#eqs .row{margin-top:4px}
+#eqs input{height:39px}
+#presets{display:flex;flex-wrap:wrap;gap:6px}#presets button{min-width:21%;padding:0 4px;flex:1 0 21%;min-height:39px;font-size:13px}#adjust{margin-top:-8px}#adjust button{min-height:35px}.lane{display:contents}
+
+#full{width:100%;background:#ffffff0b;border-radius:14px;gap:10px;padding:0 14px;font-size:14px}
+#full svg{width:20px}
+#full i{margin-left:auto;background:#53555d;border-radius:15px;width:36px;height:20px;padding:3px}
+#full i:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+#full[aria-pressed=true] i{background:var(--r)}
+#full[aria-pressed=true] i:before{transform:translateX(16px)}
+#rotation{display:flex;background:#101114;padding:3px;border-radius:14px;margin:7px 0 12px}
+#rotation button{flex:1;border-radius:11px;font-size:13px;padding:0 4px;min-height:39px}
+@media (orientation:landscape) and (min-width:500px){
+.wrap{max-width:1480px;min-height:275px;padding:0 3vw;position:relative;gap:0}
+header{height:clamp(48px,14vh,80px);padding:0;border-bottom:1px solid #ffffff10}
+.brand{font-size:clamp(22px,3.4vw,38px)}
+.brand small{font-size:clamp(8px,1.1vw,13px);letter-spacing:1.6px}
+#anchor{position:absolute;top:0;left:50%;transform:translateX(-50%);width:38%;height:clamp(48px,14vh,80px);display:grid;place-items:center}
+#link{font-size:clamp(11px,1.5vw,16px);padding:0 3px}
+#drawer{width:min(390px,75vw);left:50%;transform:translateX(-50%);max-height:78vh;animation:none}
+#shade{inset:-100vh -100vw}
+nav{height:clamp(47px,14vh,78px);min-height:0;margin:0}
+nav button{flex-direction:row;gap:10px;font-size:clamp(13px,1.7vw,18px);height:100%}
+nav button.chosen{background:linear-gradient(0deg,#ff584f0d,transparent);border-radius:0;box-shadow:inset 0 -2px var(--r)}
+section.visible,section.visible:not(#home){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:4vw!important;padding:0;align-items:stretch;overflow:hidden;position:relative}
+section.visible:after{content:"";position:absolute;top:7%;bottom:7%;width:1px;background:#ffffff13;left:50%;pointer-events:none}
+section .lane{min-width:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none;gap:clamp(6px,2vh,16px);padding:2vh 0;justify-content:safe center}
+.lane>*{flex-shrink:0}
+#home .lane{align-items:center;justify-content:space-evenly;gap:0;padding:0}
+#home .car{width:min(100%,calc((72vh - 94px)*2.22));max-width:100%}
+#read{display:flex;gap:4px;align-items:baseline}
+#read div{order:-1;margin:0 16px 0 0;font-size:clamp(13px,1.7vw,18px)}
+#vol{font-size:clamp(32px,10vh,66px);margin-right:6px}
+#read span{font-size:clamp(16px,4vh,26px)}
+#media{gap:5vw}
+#play{width:clamp(50px,16vh,92px);height:clamp(50px,16vh,92px)}
+#media svg{width:clamp(25px,8vh,43px);height:clamp(25px,8vh,43px)}
+#media button:not(#play){min-height:50px;min-width:50px}
+.tabs button{min-height:clamp(36px,10vh,58px);font-size:clamp(14px,1.8vw,20px)}
+.swatches i{width:clamp(15px,2.3vw,29px)}
+.panel{padding:3px 8px}
+.panel button{font-size:clamp(13px,1.6vw,18px);min-height:clamp(41px,11vh,66px)}
+h1{font-size:clamp(18px,5vh,30px);margin:0}
+#eqs{padding:1vh 14px;display:flex;flex-direction:column;justify-content:space-evenly;height:100%;min-height:195px}
+#eqs .row{margin:0;font-size:clamp(13px,1.7vw,19px)}
+#eqs input{height:clamp(26px,9vh,57px)}
+#adjust{margin:0}
+.sw{padding:clamp(7px,2vh,16px) 12px;gap:5px}
+#presets button{min-height:clamp(33px,9vh,55px)}
+#palette button{height:clamp(38px,11vh,65px);min-height:0}
+#lights .car{width:min(100%,55vh);align-self:center}
+#lights .lane:last-child{justify-content:flex-start}
+#lights details{padding:10px 14px}
+#lights summary{min-height:34px}
+#toast{bottom:15vh}
+}
+@media (orientation:landscape) and (min-width:500px) and (max-width:725px){
+.brand small,.panel button:first-child svg{display:none}
+#anchor{width:53%}
+.panel button:first-child{font-size:0;gap:0}
+.panel button:first-child svg{display:block;width:20px}
+.sw{padding:7px;font-size:14px}
+#adjust{flex-wrap:wrap}
+#palette button{padding:0 6px;font-size:12px}
+#palette i{width:17px;height:17px}
+}
+@media (orientation:landscape) and (max-height:335px){section:nth-of-type(2) .lane{gap:4px;padding:2px 0}#adjust button{min-height:30px}}
+#autoBtn{font-size:13px;min-height:36px;padding:0 14px;color:#ff867d;border:1px solid #ff584f70}
+#cabin{position:fixed;inset:0;background:#000b;display:flex;z-index:20;padding:12px;align-items:center;justify-content:center}
+#sheet{width:min(510px,100%);background:#191a1e;max-height:100%;overflow:auto}
+#sheet p{margin:10px 0}#sheet h3{font-size:21px}
+#feedback{white-space:pre-line;padding:12px 0;color:#80e6c1;line-height:1.45}
+#sheet button{font-size:14px}
+#sheet button:disabled{opacity:.45}
+#sheet .row{gap:8px;flex-wrap:wrap}
+@media(orientation:landscape) and (max-height:410px){#sheet{width:min(720px,100%);padding:8px 15px}#sheet p{font-size:13px;margin:3px 0}#feedback{padding:6px 0;font-size:13px}}
+#dynBtn{font-size:13px;min-height:36px;border:1px solid #ffffff29;background:#232427;padding:0 11px}
+#dynBtn.enabled{color:#73ebbd;border-color:#63dbad88;background:#14342a}
+#eqTop{gap:5px;flex-wrap:wrap}
+#eqTop h1{margin-right:auto}
+#dynPanel{position:fixed;inset:0;z-index:21;background:#000b;display:grid;place-items:center;padding:12px}
+#dynSheet{width:min(540px,100%);max-height:calc(100vh - 24px);overflow:auto;background:#191a1e}
+#dynSheet p{margin:9px 0}
+#dynRead{color:#7ae8bd;font-size:14px;margin:12px 0}
+#dynToggle{width:100%}
+#autoLbox{margin-top:14px;border-top:1px solid #ffffff1c;padding-top:10px}
+#dynSheet .pill{margin:4px}
+#toast{z-index:25}
+@media(max-width:420px),(orientation:landscape) and (max-width:890px){#eqTop h1{font-size:19px;letter-spacing:-.5px}#autoBtn,#dynBtn{padding:0 8px;font-size:12px}}
+@media(max-width:341px),(orientation:landscape) and (max-width:710px){#eqTop h1{display:none}#autoBtn,#dynBtn{flex:1}}
+#curveGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#curveGrid div{background:#25272d;text-align:center;border-radius:14px;padding:9px 0}
+#curveGrid strong{display:block;font:italic bold 26px Arial;margin:4px}
+#curveGrid small{font-size:12px}
+#report{color:#79e7b9;line-height:1.4;font-size:14px}
+#dynSheet .primary{width:100%;margin:5px 0}
+#dynSheet .row{gap:5px}
+#dynSheet #standard button{width:95%}
+#measLevel{color:#ff8177}
+#dynSheet summary{font-size:14px;color:#bbb}
+#dynSheet h3{margin:0}
+#dynRead:empty,#report:empty{display:none}
+@media(orientation:landscape){#dynSheet{width:min(760px,100%);padding:10px 15px}#curveContent{display:grid;grid-template-columns:1fr 1fr;gap:18px}#dynSheet p{font-size:13px;margin:5px 0}#curveGrid{margin:6px 0}}
+#garage{position:fixed;z-index:14;inset:0;background:#101114;display:flex;align-items:center;flex-direction:column}
+.garageHead,#garageScroll{width:min(94vw,840px)}
+.garageHead{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid #ffffff16}
+.garageHead h3{margin:0}.garageHead button{font-size:21px;width:46px}
+#garageScroll{overflow:auto;flex:1;padding:14px 2px 30px}
+article .box{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tiles button{background:linear-gradient(135deg,#26282e,#1b1c20);border:1px solid #ffffff10;align-items:start;text-align:left;flex-direction:column;border-radius:18px;min-height:78px;padding:14px}
+.tiles button small{font-size:12px;line-height:1.5}
+#mainmenu .tiles button{min-height:clamp(100px,20vh,150px)}
+#mainmenu b:before{content:"";display:block;background:var(--r);width:19px;height:3px;transform:skew(-30deg);margin:0 0 13px}
+#mainmenu p{text-align:center;letter-spacing:3px;font-size:11px;margin:22px 0}
+#profiles .active{border-color:var(--r)}
+article label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;min-height:48px;font-size:14px;border-top:1px solid #ffffff0d}
+article input,select{width:53%;user-select:text;min-height:38px;background:#101115;color:white;border:1px solid #ffffff20;border-radius:10px;padding:6px;font:inherit;color-scheme:dark}
+select{width:100%;margin-bottom:12px}
+article input[type=checkbox]{appearance:none;flex-shrink:0;width:42px;height:25px;min-height:0;padding:3px;border-radius:20px;background:#454650}
+article input[type=checkbox]:checked{background:var(--r)}
+article input[type=checkbox]:before{display:block;content:"";width:17px;height:17px;border-radius:100%;background:white}
+article input[type=checkbox]:checked:before{transform:translateX(17px)}
+#garage .pill{margin:4px 0}
+#roadSpeed,#sprint{font:italic bold 28px Arial}
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#bbb;font-size:13px;padding:12px 0}
+.trip b{display:block;color:white;font-size:19px}
+#records b{overflow-wrap:anywhere}
+#intro{position:fixed;inset:0;z-index:19;background:#0f1013;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:fadein 1.9s both}
+#intro .brand{animation:logo .85s both;transform-origin:center}
+#intro .car{width:min(90vw,135vh);max-width:790px}
+@keyframes fadein{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes logo{from{letter-spacing:6px;opacity:0}to{opacity:1}}
+#dashboard{display:contents}
+#speedo{flex-direction:column;gap:0;border:0;color:#fff;min-height:0;padding:0}
+#kph{font:italic 900 clamp(45px,13vw,78px)/1 Arial;letter-spacing:-2px}
+#speedo small{font-weight:500;letter-spacing:2px;font-size:11px}
+#tripMini{color:#babac1;font-size:12px;margin-top:7px}
+#spectrum{width:100%;height:clamp(22px,5vh,50px);display:flex;align-items:end;justify-content:center;gap:3px;overflow:hidden}
+#spectrum{position:relative}
+#spectrum.listening:before,#spectrum.waiting:before{content:'MİK';position:absolute;top:0;right:0;color:white;background:#1c1d22e6;border-radius:5px;padding:1px 5px;font-size:10px;z-index:3}
+#spectrum.waiting:before{content:'Sinyal yok · Dokun';color:#ffbd75}
+#spectrum i{height:100%;background:var(--r);border-radius:3px;width:3%;transform-origin:bottom;transform:scaleY(.055);transition:transform .09s}
+#song{border-radius:14px;padding:4px 8px;gap:10px;text-align:left;width:100%;justify-content:start;min-width:0;min-height:0}
+#art,#disc{height:clamp(38px,6vh,66px);aspect-ratio:1;border-radius:10px;background:#27292e;object-fit:cover;display:grid;place-items:center;font-size:24px;color:var(--r)}
+#song span{overflow:hidden}#song b,#song small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#song small{margin-top:3px}
+#home .car.lit:before{opacity:.93;animation:none;background:linear-gradient(90deg,#fffde0,#fff6bc11);height:11%;top:55%}
+#home .car.lit{filter:drop-shadow(0 2px 5px #ffffff0a)}
+#mic{min-height:36px;padding:4px;width:38px}
+#actions{display:flex;align-items:center;gap:3px}
+nav button{font-size:11px}
+#speedo[hidden],#song[hidden],#spectrum[hidden]{display:none}
+#home:has(.lane:first-child > .car[hidden]) .lane:first-child{justify-content:center;gap:12px}
+@media(orientation:portrait),(max-width:499px){
+#home .car{max-width:min(100vw,42vh)}
+#home #vol{font-size:clamp(38px,7vh,62px)}
+#home .lane{display:contents}
+#dashboard{display:flex;align-items:center;justify-content:space-evenly;width:100%;gap:12px}
+#dashboard:has(#speedo[hidden]):has(#spectrum[hidden]){display:none}
+#dashboard #kph{font-size:34px}
+#dashboard #speedo{flex-direction:row;gap:7px;white-space:nowrap}
+#dashboard #tripMini{display:none}
+#song{background:#ffffff07}
+#song span{max-width:68vw}
+#home{overflow-y:auto;overflow-x:hidden;gap:4px}
+#home>*:not(.lane),#home .lane>*{flex-shrink:0}
+.brand{font-size:25px}
+.brand small{font-size:8px;letter-spacing:1px}
+}
+@media(orientation:landscape) and (min-width:500px){
+#home.cockpit.visible{grid-template-columns:minmax(0,1fr) minmax(0,.53fr) minmax(0,1fr);gap:2vw!important}
+#home.cockpit:after{display:none}
+#home.cockpit #dashboard{display:flex;flex-direction:column;gap:12px;justify-content:center;border-inline:1px solid #ffffff14;padding:0 6px;min-width:0}
+#home.cockpit #kph{font-size:clamp(40px,7vw,82px)}
+#home.cockpit #tripMini{font-size:11px}
+#home .lane{min-width:0}
+#home #song{background:#ffffff06;max-width:100%}
+#home #song span{min-width:0}
+#home #art,#home #disc{height:clamp(32px,9vh,60px)}
+#home .panel button:first-child{font-size:0;gap:0}
+#home .panel button:first-child svg{display:block;width:20px}
+#home #media{gap:3vw}
+#home .swatches i{width:clamp(15px,2.1vw,24px)}
+#home #play{width:clamp(44px,14vh,88px);height:clamp(44px,14vh,88px)}
+#mainmenu .tiles{grid-template-columns:repeat(3,1fr)}
+nav button{font-size:clamp(12px,1.55vw,17px)}
+}
+@media(orientation:landscape) and (max-width:780px){
+.brand small{display:none}#anchor{width:45%}#link{font-size:11px}
+#home #media{gap:1vw}
+#home .panel{padding:1px 3px}
+#home .panel button:first-child{display:none}
+#home #read div{font-size:11px;margin-right:5px}
+#home #modes button{font-size:12px}
+#home.cockpit #tripMini{display:none}
+}
+#home .swatches button:first-child{display:inline-flex}
+#home .panel>.swatches button{min-width:0;min-height:38px}
+#garage input{touch-action:auto}
+#garageScroll,.lane,#home{overscroll-behavior:contain}
+#home .panel button:last-child{min-width:18px}
+#dashboard{min-width:0}
+#home:not(.cockpit) #dashboard{display:none}
+#garage .box b{overflow-wrap:anywhere}
+#mic{border-radius:50%}
+@media (max-width:365px){.brand small{letter-spacing:0;font-size:7px}nav button{font-size:10px}.tiles button{padding:10px}}
+
+.on,.primary,.grid .on{color:var(--ink,white)}
+nav .chosen,#autoBtn,#adjust button{color:var(--accent,var(--r))}
+#garageScroll{scrollbar-width:none}
+#demoSwitch{width:100%;justify-content:space-between;margin:3px 0 10px;background:#292b30;border-radius:13px;padding:0 14px;font-size:14px}
+#demoSwitch i{background:#555961;width:38px;height:22px;border-radius:24px;padding:3px}
+#demoSwitch i:before{display:block;content:"";width:16px;height:16px;background:white;border-radius:50%}
+.demo #demoSwitch i{background:#da8d27}
+.demo #demoSwitch i:before{transform:translateX(16px)}
+.demo #demoSwitch{color:#ffcb7a;background:#352819}
+.demo #link{color:#ffd392;letter-spacing:.25px}
+.demo #link:before{background:#ffae36}
+.demo #dynSheet h3:after,.demo #gtitle:after{content:" · DEMO";font-size:11px;color:#ffc66b}
+.demo #garage input[type=checkbox]:checked{background:#d57822}
+.demo #demoTools input[type=range]{padding:0;background:transparent;border:0}
+.demo #demoCmd{margin-top:10px}
+.demo #pilot .box:last-child{display:none}
+.demo .brand small{color:#ffc66b!important}
+@media(orientation:landscape) and (max-width:680px){.demo #link{font-size:10px}}
+#home #song{gap:14px;padding:9px;border-radius:17px;background:linear-gradient(115deg,#25262b,#191a1d);border:1px solid #ffffff0b}
+#home #art,#home #disc{width:clamp(68px,10.5vh,108px);height:auto;flex-shrink:0;border-radius:12px}
+#song span{min-width:0;flex:1}
+#platform{font:650 11px system-ui;letter-spacing:.6px;color:var(--accent,#ff736b);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#platform.live:before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#68e8b8;vertical-align:middle}
+#song b{font-size:clamp(16px,2.3vh,22px);margin-top:4px;font-weight:700}
+#song small{font-size:13px;font-weight:450;color:#bec0c8}
+#bigSong{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:27;padding:15px}
+#bigSong .box{width:min(92vw,460px);max-height:92vh;text-align:center;overflow:auto;overflow-wrap:anywhere}
+#bigCover{width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin-bottom:12px}
+#bigSong h3{margin:8px 0;font-size:23px}
+#bigPlatform{color:var(--accent)}
+@media(orientation:landscape) and (min-width:500px){
+#home #art,#home #disc{width:clamp(60px,21vh,124px)}
+#home #song{gap:10px;padding:7px}
+#song b{font-size:clamp(15px,1.9vw,25px)}
+#bigSong .box{width:min(90vw,720px);display:flex;align-items:center;justify-content:center;gap:18px}
+#bigCover{max-height:75vh;width:46%;margin:0}
+#bigSong .box div{min-width:0}
+}
+@media(max-height:330px){#home #art,#home #disc{width:54px}#platform{font-size:10px}#song small{font-size:12px}}
+#deck,#rotary{position:fixed;inset:0;z-index:30;display:grid;align-items:center;justify-items:center;background:radial-gradient(ellipse at 32% 44%,#1b2027,#090b0e 75%);font-variant-numeric:tabular-nums}
+#toast{z-index:45}
+#deck{grid-template-columns:51% 49%;grid-template-rows:48px 1fr;padding:0 4vw 2vh}
+.dashTop{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;border-bottom:1px solid #ffffff18}
+.dashTop b{font:bold italic 22px Arial}.dashTop i,#gpsFlag,#meter{color:var(--accent)}
+.dashTop small,.numbers div,#velocity,#rotary small{font:600 11px system-ui;letter-spacing:1.6px;color:#a9adb5}
+#info,#phoneBar{font-size:12px;letter-spacing:.3px;color:#dedfe4}
+#dial{position:relative;display:grid;place-items:center;width:min(46vw,86vh);aspect-ratio:320/300;container-type:inline-size}
+#face{width:100%;height:100%;stroke:none;position:absolute;inset:0}
+#ticks text{font:bold 10px Arial;fill:#afb4bc;text-anchor:middle}
+#arc{stroke:var(--r);stroke-width:7;transition:stroke-dasharray .45s linear}
+#velocity,#meter{position:absolute;text-align:center}
+#velocity strong{display:block;color:white;font:900 italic 28cqw/.99 Arial;letter-spacing:-.06em;padding-right:.08em}
+#gpsFlag{font-size:3.3cqw}#meter{bottom:7%;font:bold 5.6cqw Arial}
+.rightDash{width:95%;max-width:540px;display:grid;gap:clamp(6px,2.3vh,22px);min-width:0}
+.numbers{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ffffff14;padding-bottom:1.6vh}
+.numbers b{display:block;color:white;font:700 italic clamp(18px,5vh,34px) Arial;letter-spacing:0;margin-top:4px}
+.miniSong{border-radius:14px;padding:8px 12px;background:#ffffff0d;display:flex;gap:12px;align-items:center;min-width:0}
+.miniSong img{width:clamp(42px,12vh,74px);border-radius:8px}
+.miniSong div{min-width:0;flex:1}.miniSong b,.miniSong small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniPlay svg{fill:white;stroke:none}.rightDash .pill{font-size:12px;padding:0 10px}
+#rotary{background:#06070aef;text-align:center}
+#knob{width:min(67vw,57vh);aspect-ratio:1;border-radius:100%;margin:14px auto;background:conic-gradient(from 225deg,var(--r) var(--angle),#303239 0 270deg,transparent 0);padding:6px;touch-action:none}
+#cap{display:grid;place-content:center;height:100%;border-radius:50%;background:linear-gradient(145deg,#393b41,#101115);border:6px solid #15161a;box-shadow:inset 1px 2px 3px #ffffff44}
+#num{font:900 italic min(20vw,20vh) Arial}
+#home .car{touch-action:none}#read{cursor:pointer}
+#progress{width:100%;display:flex;align-items:center;gap:8px;font:11px monospace;color:#b9bbc4;height:24px}
+#progress input{height:24px}#progress input:disabled{opacity:.68}
+#verse{font-size:19px;font-weight:700;color:var(--accent);margin:14px auto 8px}
+#bigSong #bigCover{max-height:32vh}
+#phoneBar{position:absolute;top:2px;width:100%;text-align:center;pointer-events:none;font-size:10px}
+body.withBar header{padding-top:14px}
+#history canvas{width:100%;background:#111217;border-radius:12px}
+#intro .car{animation:arrive 1.7s ease-out both}
+@keyframes arrive{from{transform:translateX(-28%) scale(.86);opacity:0}45%{opacity:1}to{transform:translateX(2%) scale(1.03)}}
+@media(orientation:portrait){
+ #deck{grid-template-columns:100%;grid-template-rows:50px 1fr auto;padding-bottom:4vh}
+ #dial{width:min(92vw,49vh)}.dashTop small{display:none}
+ .rightDash{gap:1.6vh}.numbers b{font-size:clamp(18px,3.2vh,32px)}
+ #info{font-size:11px}
+}
+@media(max-height:350px){#deck{grid-template-rows:40px 1fr}.rightDash{gap:5px}.numbers{padding-bottom:4px}#dial{width:min(44vw,83vh)}.rightDash .pill{min-height:35px}}
+@supports not (width:clamp(1px,2px,3px)){
+#home .car{width:90%;height:26vh;max-width:92vw}#home #vol{font-size:40px}#home #art,#home #disc{width:60px;height:60px}#spectrum{height:30px}#dashboard{height:48px}#song b{font-size:16px}#deck #dial{width:44vw;height:78vh}#velocity strong{font-size:14vh}#meter{font-size:18px}#knob{width:48vh;height:48vh}#num{font-size:15vh}#bigSong .box{width:80vw}
+@media(orientation:portrait){#deck #dial{width:88vw;height:42vh}}
+}
+#sheet label{display:flex;align-items:center;gap:11px;font-size:15px;min-height:44px;line-height:1.25}
+#sheet input[type=checkbox]{appearance:auto;width:21px;height:21px;accent-color:var(--r);flex:none}
+#sheet #once,#stop44,#stepProgress{width:100%;margin-top:8px;accent-color:var(--r)}
+#phase46{color:var(--r);font-weight:700;margin:12px 0 8px}#stepsLine{font-size:15px}#curve45{margin-top:12px}#curve45 p{font-size:13px}#capLabel{color:var(--r)}#stop44{color:#ff9684;background:#54282a}
+#extras44{border-top:1px solid #ffffff22;margin-top:6px;padding-top:6px}
+#extras44 summary{padding:14px 0;cursor:pointer}#extras44 p{margin:2px 0 9px}
+#sheet #feedback:empty{padding:0}#steps44{margin:14px 0}
+#sheet{width:min(440px,100%);padding:18px 20px 6px;border-radius:23px;background:#191b1f}
+#sheet h3{font-size:22px;letter-spacing:-.5px}
+#limit48{margin-top:18px;font-size:15px}
+#sheet #ceiling{margin:5px 0 2px;width:100%}
+#notice48,#confirmL,#sheet #feedback{font-size:14px;line-height:1.45;color:#bac0c9}
+#confirmL{color:#ffd396;margin-top:9px}
+#sheet #once,#sheet #stop44{font-weight:700;min-height:48px;margin:16px 0 8px;font-size:16px}
+#sheet #feedback{color:#89e2c2;padding:4px 0 12px}
+#sheet #feedback:empty{display:none}
+#status48{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#89e2c2;font-size:14px}
+#status48 button{background:#ffffff10;padding:6px 13px;min-height:38px;border-radius:18px}
+#extras44>summary{color:#cad0d9;font-size:14px;min-height:48px;padding:8px 0}
+#extras44[open]{padding-bottom:14px}
+#extras44 p{font-size:13px;color:#afb5bf;line-height:1.45}
+#sheet #extras44 input[type=checkbox]{appearance:none;flex:none;margin:0;width:36px;height:21px;background:#484b51;border-radius:12px;position:relative}
+#sheet #extras44 input[type=checkbox]:before{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:white}
+#sheet #extras44 input:checked{background:#48d9a6}
+#sheet #extras44 input:checked:before{left:18px;background:#142a24}
+@media(orientation:landscape) and (max-height:480px){#sheet{width:min(620px,100%);padding:8px 16px 4px}#limit48{margin-top:4px}#sheet #once{min-height:42px;margin:6px 0}#notice48{font-size:13px}#extras44>summary{min-height:38px}}
+#points49{display:flex;justify-content:space-around;padding:12px 0;background:#ffffff08;border-radius:16px;margin:12px 0;color:var(--r);font-size:21px;text-align:center}
+#points49 b{flex:1}#points49 b+b{border-left:1px solid #ffffff20}#points49 small{display:block;color:#c4c8ce;font-size:12px;font-weight:500}
+#warn49{color:#ffcb87;font-size:14px;line-height:1.45;margin-bottom:12px}
+</style></head><body>
+<div class=wrap><header><div class=brand>131<b>//</b><small style="color:white">PERFORMANCE</small></div><div id=actions><button id=mic aria-label="Sesli komut" onclick="talk()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></button><button id=power data-i="power" onclick="togglePower()"><span id=ptext>Durum ?</span></button></div></header>
+<div id=anchor><button id=link aria-controls=drawer aria-expanded=false onclick="menuToggle()">Fİ AUDIO-APP · Bekleniyor</button>
+<div id=shade hidden onclick="menuToggle(false)"></div>
+<aside class=box id=drawer hidden>
+<div class=row><b>Fİ Audio FR-2000</b><small>BLE<span id="bleVersion"></span></small></div>
+<p>@RADIO_MAC@</p>
+<button id=launchHome class=pill onclick="menuToggle(false);Preview.launcher()">Tablet ana ekranı</button>
+<button id=demoSwitch aria-pressed=false onclick="switchDemo()"><span id=demoLabel>Demo modu</span><i></i></button>
+<div class=row><button class=primary onclick="Radio.connect(true)">Yeniden bağlan</button><button class=pill onclick="Radio.connect(false)">Bağı kes</button></div>
+<div class=row><span>Durumu yenile</span><button class=pill onclick="send(1,3)">Eşitle</button></div>
+<button id=full onclick="menuToggle(false);Radio.toggleFullscreen()" aria-pressed="false"><svg viewBox="0 0 24 24"><path id=corners d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span id=fullLabel>Tam ekran</span><i></i></button>
+<div id=rotation><button class=on onclick="rotateTo(0)">Otomatik</button><button onclick="rotateTo(1)">Yatay</button><button onclick="rotateTo(2)">Dikey</button></div><details><summary>Bağlantı kaydı</summary><div id=status>FFF0 · FFF1</div></details>
+</aside></div>
+<section id=home class=visible>
+<div class=lane><div class=car role=img aria-label="Beyaz Tofaş 131"></div>
+<div id=read><strong id=vol>–</strong><span id=scale>/ –</span><div>Ses seviyesi</div></div>
+<div class=row><button data-i=minus aria-label="Ses azalt" onclick="step(-1)"></button><input aria-label=Ses type=range id=volume min=0 max=100 value=0><button data-i=plus aria-label="Ses artır" onclick="step(1)"></button></div>
+</div><div id=dashboard><button id=speedo onclick="garage('road')"><b id=kph>—</b><small>km/sa</small><span id=tripMini></span></button><div id=spectrum></div></div><div class=lane><div class=tabs id=modes></div>
+<button id=song onclick="songTap()"><img id=art hidden alt=""><i id=disc>♫</i><span><em id=platform></em><b id=titleLine></b><small id=artistLine></small></span></button><div id=progress hidden><span id=passed></span><input id=seek type=range min=0 aria-label="Şarkı konumu"><span id=left></span></div><div class=row id=media><button data-i=prev aria-label=Önceki onclick="media(-1)"></button><button id=play data-i=play aria-label="Çal veya duraklat" onclick="media(0)"></button><button data-i=next aria-label=Sonraki onclick="media(1)"></button></div>
+</div></section>
+<section><div class=lane><div class=row id=eqTop><h1>Ekolayzer</h1><button id=dynBtn onclick="openDyn()">Dinamik EQ</button><button id=autoBtn onclick="openEQ()">Akıllı Ses</button></div>
+<div id=pair>
+<button id=mute class=sw onclick="flip(0)"><span class=row><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg><i></i></span><span class=row>Sessiz<small></small></span></button>
+<button id=loud class=sw onclick="flip(1)"><span class=row><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6"/></svg><i></i></span><span class=row>LOUD<small></small></span></button>
+</div>
+<div id=cal hidden><b id=ask></b><div class=row><button class=pill onclick="confirmValue(1)">Açık</button><button class=pill onclick="confirmValue(0)">Kapalı</button><button onclick="hideCal()">Atla</button></div></div>
+<div class=grid id=presets></div><div class=row id=adjust><small id=hint>— Durum bekleniyor</small><button onclick="calibrate(1)">LOUD durumunu düzelt</button></div></div><div class=lane><div class=box id=eqs></div>
+
+</div></section>
+<section id=lights><div class=lane><h1>Aydınlatma</h1><div id=palette class=grid></div></div><div class=lane><div class=car style="flex-shrink:0"></div><details id=seqbox class=box><summary>Renk döngüsü <small id=fxstatus></small></summary>
+<p>Renkleri istediğin sırayla ekle. Aynı rengi tekrar seçebilirsin.</p>
+<div id=pick></div><div class=row><b>Sıralama</b><small>Silmek için numaraya dokun</small></div><div id=order></div>
+<div class=row><button class=pill onclick="changeSeq([])">Temizle</button><button class=pill onclick="changeSeq([0,1,2,3,4,5,6])">Tüm renkler</button></div>
+<br><div class=row>Geçiş aralığı <b id=seconds>3 sn</b></div><input aria-label="Geçiş aralığı" id=speed type=range min=1 max=10 value=3><button class=primary id=cycle onclick="cycle()">Başlat</button>
+<p>Sıra ve hız kaydedilir. Arka plana geçince döngü durur.</p></details>
+<details class=box><summary>Ekran ambiyansı</summary><p>Arabanın arkasındaki ışığın tonunu seç. Bu palet yalnızca ekranı değiştirir.</p><input type=color value="#ff5544" aria-label="Ekran rengi" style="width:100%;height:48px;border:none;background:none" oninput="glow(this.value)"></details></div></section>
+<nav></nav></div><div id=toast></div>
+<div id=cabin hidden><div id=sheet class=box role=dialog aria-label="Akıllı Ses">
+<div class=row><h3>Akıllı Ses</h3><button aria-label="Kapat" onclick="exitEQ()">✕</button></div>
+<div id=smartInputs>
+<div id=status48 hidden><span id=state48></span><button id=master48 onclick="master48Click()"></button></div>
+<div id=points49><b>1 <small>İlk sinyal</small></b><b>50 <small>Orta</small></b><b>100 <small>Tam ses</small></b></div>
+<div id=warn49 hidden>Telefon ve teyp tam sese çıkacak. Ölçülen alt seviye yeni 1 olacak. Araç park hâlinde, motor kapalı olsun. Telefonu sabitle ve geri sayımda kabini boşalt. Testi ses tuşuyla durdurabilirsin.</div>
+<div id=notice48></div>
+<div id=confirmL hidden><input type=checkbox hidden id=quietL><span>Teypte LOUD’un kapalı olduğunu doğrula.</span></div>
+<button id=once class=primary onclick="start48()">Otomatik ayarla</button>
+</div>
+<div id=steps44 hidden><div id=phase46></div><div id=stepsLine></div><progress id=stepProgress max=3 value=0></progress></div>
+<div id=feedback aria-live=polite></div>
+<button id=stop44 hidden onclick="stopAll('Kalibrasyon durduruldu.')">Durdur</button>
+<details id=extras44><summary>Gelişmiş ayarlar</summary>
+<p id=smartHelp></p>
+<div class=row id=limit48><b>Yol telafisi ve manuel tarama</b><b id=capLabel></b></div>
+<input type=range min=1 id=ceiling aria-label="Yol telafisi ve manuel tarama" oninput="limitChanged()" onchange="keepLimit();if(liveOn)autoVolume()">
+<label><input type=checkbox id=floor47 checked onchange="use47()"> BT’de ilk kademe eski 40/100</label>
+<p id=scaleHint></p>
+<label><input type=checkbox id=listen44 onchange="pref48(this)"> Canlı müzik analizi</label>
+<p id=liveText>Ön planda telefon mikrofonunu kullanır. Ses kaydı saklanmaz.</p>
+<label><input type=checkbox id=guard44 checked onchange="pref48(this)"> Yüksek seste bası azalt</label>
+<label><input type=checkbox id=loud44 onchange="pref48(this)"> Düşük seste otomatik LOUD</label>
+<label><input type=checkbox id=road44 onchange="pref48(this)"> Yol ve motor gürültüsü telafisi</label>
+<p id=roadText>GPS ve canlı analizle çalışır. Müzik aralarında ortamı ölçer. En fazla iki teyp kademesi ekler.</p>
+<details><summary>Manuel ölçüm ve profiller</summary>
+<button class=pill id=measure45 onclick="scan45()">Yalnız ses eğrisini ölç</button>
+<button class=pill id=reset45 hidden onclick="save45('');eqNote('Standart ses ölçeği açık.')">Ses eğrisini sıfırla</button>
+<p>Tek ölçüm için müziği duraklat, LOUD’u ve dinamik profili kapat.</p>
+<button class=pill id=toProfile onclick="exitEQ();openDyn()">Üç seviyede Dinamik EQ →</button>
+<div class=row><button class=primary id=startEQ onclick="runEQ()">Ölç ve ayarla</button><button id=undoEQ class=pill hidden onclick="restoreEQ()">Geri al</button><button id=abortEQ hidden onclick="cancelEQ()">Durdur</button></div></details></details>
+</div></div>
+<div id=dynPanel hidden><div id=dynSheet class=box role=dialog aria-label="Dinamik EQ">
+<div class=row><h3>Dinamik EQ</h3><button onclick="closeDyn()" aria-label="Kapat">✕</button></div>
+<div id=curveContent><div>
+<div class=row><b id=curveRead></b><span>Ses <b id=measLevel>—</b></span></div>
+<div id=curveGrid></div><div id=dynRead></div>
+<p id=measureIntro>Üç farklı ses seviyesinde ölç. Sonrasında mikrofon kapanır ve ses düğmesini çevirdikçe profil uygulanır.</p>
+<p id=curveInfo>Aradaki seviyeler hesaplanır. Ölçüm aralığı dışında en yakın ayar korunur. LOUD kapalı kalsın.</p>
+<p id=readme>Park hâlinde motoru ve fanı kapat. BT’de müziği duraklat, Özel EQ’yu seç ve LOUD’u kapat. Telefon kulak hizasında sabit dursun. Her adımda yaklaşık 7 saniye test sesi çalar.</p>
+</div><div>
+<div id=instructions><p>Ses düzeyini teypten sen seç. En yüksek ölçüm için rahat dinlediğin seviyeyi kullan. Son sese çıkma.</p></div>
+<input hidden type=range id=fakeVolume aria-label="Sanal teyp sesi" min=1 max=100 value=24><p id=report aria-live=polite></p>
+<button id=useCurve class=primary onclick="enableCurve()">Kayıtlı profili aç</button>
+<button id=sampleBtn class=primary onclick="prep()"></button>
+<button id=stopTest class=pill onclick="cancelEQ()">Ölçümü durdur</button>
+<button id=discard class=pill onclick="discard()">Kalibrasyonu iptal et</button>
+<button id=dynToggle class=primary onclick="toggleD()"></button>
+<details id=standard><summary>v1.6 · Sabit kademe seçeneği</summary>
+<p>Ölçümsüz ayar. 0–18’de bas ve tiz +1, 50’de bas −1, 59’da −2.</p>
+<button class=pill onclick="usingCurve=false;toggleD()">Sabit kademeleri aç</button></details>
+</div></div>
+<div id=autoLbox hidden><b>Otomatik LOUD</b><p id=autoLstate></p>
+<button id=lOff class=pill onclick="dynLoud(0)">Şu an kapalı</button><button id=lOn class=pill onclick="dynLoud(1)">Şu an açık</button><button class=pill id=lStop onclick="dynLoud(-1);scheduleD()">Takibi bırak</button>
+<p>Düşük seste açar, diğer seviyelerde kapatır. Durumu teypten doğrula. Elle değişiklikte veya bağlantı kesilince takip durur.</p></div>
+<p>Bas, tiz, profil veya otomatik ölçüm değişikliği Dinamik EQ’yu kapatır. Bu özellik bozulmayı ölçmez.</p>
+</div></div>
+<div id=garage hidden>
+<div class=garageHead><button onclick="garage('')" id=gback>‹</button><h3 id=gtitle>Garaj</h3><button onclick="dismiss()">✕</button></div>
+<div id=garageScroll>
+<article id=mainmenu>
+<div class=tiles>
+<button onclick="garage('road')"><b>Yol bilgisayarı</b><small>GPS · Mesafe · 0–100</small></button>
+<button onclick="garage('sound')"><b>Ses stüdyosu</b><small>Profiller · Spektrum · Ritim</small></button>
+<button onclick="garage('layout')"><b>Ana ekran</b><small>Göstergeler · Tema · Gece</small></button>
+<button onclick="garage('service')"><b>Bakım defteri</b><small>1977 · Tofaş 131</small></button>
+<button onclick="garage('pilot')"><b>Otomasyon</b><small>Bluetooth · Navigasyon · Ekran</small></button>
+<button onclick="garage('speech')"><b>Sesli komut</b><small>Türkçe · Bas konuş</small></button>
+</div>
+<p>131 PERFORMANCE<span id="garageVersion"></span></p>
+</article>
+<article id=road hidden><div class=box id=demoTools hidden><div class=row><b>Sanal hız</b><span id=demoKph></span></div><input type=range id=virtualSpeed min=0 max=140 value=35 aria-label="Sanal hız"><button class=pill>Otomatik hız</button><label>Navigasyon simülasyonu<input type=checkbox id=fakeNav></label></div>
+<div class=box><div class=row><strong id=roadSpeed>— km/sa</strong><button class=pill onclick="option('gps',!cfg.gps)" id=gpsBtn>GPS aç</button></div>
+<p id=gpsStatus></p><div class=trip><div>Mesafe<b id=distance></b></div><div>Süre<b id=duration></b></div><div>Ortalama<b id=avg></b></div><div>En yüksek<b id=topSpeed></b></div></div>
+<button class=pill onclick="resetTrip()" id=resetTrip>Yolculuğu sıfırla</button></div>
+<div class=box><div class=row><b>0–100 km/sa</b><strong id=sprint>—</strong></div><p id=sprintNote>Yaklaşık GPS ölçümü. Yalnızca kapalı pistte, dururken hazırla.</p><button class=pill id=arm onclick="armSprint()">Hazırla</button></div>
+<div class=box><div class=row><b>400 metre</b><strong id=quarter>—</strong></div><p>Kapalı pistte dururken hazırla. GPS ile 0–100 ve 400 m birlikte ölçülür. G değeri telefonun doğrusal ivmesidir.</p><button class=pill id=arm400 onclick="dualRun()">Pist ölçümü</button> <button class=pill onclick="deck(true)">Kokpit</button></div>
+<div class=box id=routeOpts><b>Konum ve kayıt</b><p>GPS açıkken ön planda kayıt yapılır. Son 20 sürüş bu telefonda tutulur. Park için bağlantı kesildiğinde en fazla 3 dakikalık son konum kullanılır. Arka planda algılama için Otomasyon’dan müzik cihazını seç.</p></div>
+<div class=box><b>Park yeri</b><p id=parkText></p><button class=pill id=parkMap>Haritada aç</button> <button class=pill onclick="plus&&plus.clearSpot();showRoad()">Konumu sil</button></div>
+<div class=box><b>Sürüşler</b><p>Rota çiziminde yeşil başlangıç, beyaz bitiştir.</p><div id=history></div><button class=pill onclick="finishRoad();showRoad()">Sürüşü bitir</button> <button class=pill onclick="eraseRoad()">Geçmişi sil</button></div>
+</article>
+<article id=sound hidden>
+<div class=box><b>Ses profilleri</b><p>Özel EQ’ya bas ve tiz gönderir. Dinamik EQ kapanır. Profilini seçip mevcut ayarını kaydedebilirsin.</p><div id=profiles class=tiles></div><button class=pill onclick="storeProfile()">Seçili profile kaydet</button><p id=profileNote></p></div>
+<div class=box id=audioOpts><h3>Canlı ses</h3><p>Teyp bağlıyken medya sesi arka planda da çift yönlü eşitlenir. İlk bağlantıda düşük seviye seçilir. Demoda telefonun gerçek medya sesi kullanılır.</p><p>Canlı sözleri açarsan şarkı ve sanatçı adı LRCLIB’e gönderilir. Sözleri görmek için şarkıya dokun.</p><p id=fftState></p><button id=micSource class=pill onclick="chooseSpectrum()">Mikrofonu kullan</button><p>Ses verisi gelmiyorsa hoparlörden çalarken mikrofonu seç. Uygulama öndeyken ortam sesi analiz edilir. Kayıt saklanmaz veya gönderilmez.</p><button id=retrySpec hidden class=pill onclick="Car.permissions('sound');Car.sources(cfg.gps,false);Car.sources(cfg.gps,true)">İzin ver / Yeniden dene</button><p>Spektrum ve ritim için Android ses izni gerekir. Ritim modu bas vuruşlarında LED rengini değiştirir. Renk döngüsünü durdurur. Ölçüm sırasında devre dışıdır.</p></div>
+</article>
+<article id=layout hidden>
+<div class=box id=viewOpts><h3>Gösterge paneli</h3><p>Kokpit için 131’e çift dokun. Araç üzerinde yatay kaydırarak şarkıyı, dikey kaydırarak sesi değiştir. Ses sayısına dokunarak düğmeyi çevir.</p></div>
+<div class=box id=styleOpts><h3>Görünüm</h3><p>Gece karartması 20.00–07.00 arasında uygulanır. Işık sensörü açıksa parlaklık ortama göre değişir. Motor sesini park hâlinde, düşük sesle dene.</p><button class=pill onclick="intro(true)">Açılışı dene</button></div>
+</article>
+<article id=service hidden>
+<div class=box><label>Kilometre sayacı <input id=odo inputmode=numeric type=number min=0 max=9999999 placeholder="km"></label><button class=pill onclick="odometer()">Kilometreyi kaydet</button><p>Gösterge değerini elle güncelle. Kalan mesafe son bakıma ve belirlediğin aralığa göre hesaplanır.</p></div>
+<div id=records></div>
+<div class=box><h3 id=editTitle>Bakım ekle</h3><label>İşlem<input id=task maxlength=40 placeholder="Örn. Triger kayışı"></label><label>Son bakım tarihi<input type=date id=serviceDate></label><label>Son bakım (km)<input type=number min=0 id=lastKm></label><label>Tekrar aralığı (km)<input type=number min=1 id=gapKm></label><button class=primary onclick="writeService()">Kaydet</button> <button class=pill onclick="editService(-1)">Temizle</button></div>
+</article>
+<article id=pilot hidden>
+<div class=box id=autoOpts><h3>Sürüş</h3><p>Otomatik çalma için aşağıdan eşleşmiş müzik cihazını seç. Kademeler teybin iç ölçeğine göredir. Hıza göre ses 50 km/sa hızda +1, 90 km/sa hızda +2 kademe artar. Otomatik artış teybin azami seviyesinin yaklaşık %80’iyle sınırlıdır. Navigasyon algılandığında BT sesi 4 kademe kısılır. Elle ayarladığın ses önceliklidir.</p></div>
+<div class=box><h3>Müzik ve navigasyon</h3><p id=access></p><p>Bildirim erişimi aktif müzik oturumları ve navigasyon durumunu okumak içindir. Android bu izni geniş kapsamlı verir. Mesaj içerikleri uygulamada saklanmaz.</p><button class=pill onclick="mediaAccess()">Bildirim erişimini yönet</button></div>
+<div class=box id=btOpts><h3>Teyple aç ve kapat</h3><p>Müzik dinlediğin eşleşmiş Bluetooth cihazını seç. Kontrol bağlantısı Fİ AUDIO-APP olarak kalır.</p><select id=pairedList onchange="selectDevice()"></select>
+<p id=btStatus></p><button class=pill onclick="Car.permissions('post')">Açılış bildirimi</button> <button class=pill onclick="Car.permissions('overlay')">Arka plandan açma izni</button>
+<p>Doğrudan açılış için Android’in “diğer uygulamaların üzerinde göster” izni gerekebilir. Uygulama ekran üzerine pencere çizmez. HyperOS engellerse açılış bildirimini kullan.</p></div>
+</article>
+<article id=speech hidden><select id=demoCmd hidden><option value="">Örnek komut seç</option><option>Sesi artır</option><option>Sesi azalt</option><option>Sonraki şarkı</option><option>Mavi</option><option>Beyaz</option><option>Hız</option></select><div class=box><h3>Türkçe komutlar</h3><p>“Sesi artır”, “sesi azalt”, “sessiz”, “sonraki şarkı”, “önceki şarkı”, “oynat”, “duraklat”, “kırmızı”, “mavi”, “beyaz”, “radyo”, “Bluetooth”, “ana ekran”, “ekolayzer”, “aydınlatma”, “hız”.</p><p>Yalnızca düğmeye dokunduğunda dinler. Cihaz içi tanıma tercih edilir. Destek yoksa Android’in ses hizmeti internet kullanabilir.</p><button class=primary onclick="talk()">Komut ver</button></div></article>
+</div></div>
+<div id="phoneBar" hidden></div><div id="deck" hidden>
+<div class="dashTop"><b>131 <i>//</i> <small>COCKPIT</small></b><span id="info"></span><button onclick="deck(false)" aria-label="Kapat">✕</button></div>
+<div id="dial">
+<svg viewBox="0 0 320 300" id="face"><g id="ticks"></g><path id="arc" pathLength="240" stroke-dasharray="0 240" d="M61 259 A140 140 0 1 1 259 259"/></svg>
+<div id="velocity"><small id="gpsFlag">GPS</small><strong id="digital">—</strong>km/sa</div>
+<div id="meter">— G</div>
+</div>
+<div class="rightDash">
+<div class="numbers"><div>YOLCULUK<b id="km"></b></div><div>MAKSİMUM<b id="maxV"></b></div></div>
+<div class="numbers"><div>0 – 100<b id="run100">—</b></div><div>400 M<b id="run400">—</b></div></div>
+<div class="row"><button class="pill" id="dual" onclick="dualRun()">Pist ölçümü</button><button class="pill" onclick="deck(false);garage('road')">Yol bilgisayarı</button></div>
+<div class="miniSong"><img id="miniArt" hidden><div><b id="miniTitle"></b><small id="miniArtist"></small></div><button onclick="media(0)" id="miniPlay"></button></div>
+</div></div>
+<div id="rotary" hidden onclick="this.hidden=true"><div onclick="event.stopPropagation()"><small>SES SEVİYESİ</small><div id="knob"><div id="cap"><b id="num"></b><small id=knobScale>/ –</small></div></div>
+<div class="row"><button onclick="step(-1)">−</button><button class="pill" onclick="$('rotary').hidden=true">Tamam</button><button onclick="step(1)">+</button></div></div></div>
+<div id=intro hidden onclick="this.hidden=true"><div class=brand>131<b>//</b><small style="color:white">PERFORMANCE</small></div><div class=car></div></div>
+<div id=bigSong hidden onclick="this.hidden=true"><div class=box onclick="event.stopPropagation()"><img id=bigCover hidden alt=""><div><small id=bigPlatform></small><h3 id=bigTitle></h3><p id=bigArtist></p><div id=verse></div><small id=following></small><p>Sözler açıldığında parça ve sanatçı adı LRCLIB’e gönderilir.</p><button class=pill id=words onclick="cfg.lyrics?getLines():option('lyrics',true)">Canlı sözleri aç</button> <button class=pill onclick="$('bigSong').hidden=true">Kapat</button></div></div></div>
+<script>
+// All radio packets and stored EQ points remain in native units.
+const Scale45=(()=>{
+ let max=0,key='',map=[]
+ function load(m,data=''){
+  if(max===m&&key===data)return
+  max=m;key=data
+  map=Array.from({length:101},(_,i)=>i===0?0:i===100?m:Math.min(Math.max(1,m-1),Math.max(1,Math.round(i*m/100))))
+  try{
+   let a=JSON.parse(data)
+   if(a.m!==m||!Array.isArray(a.t)||a.t.length!==101||a.t[0]!==0||a.t[100]!==m||
+     a.t.some((v,i)=>!Number.isInteger(v)||v<0||v>m||i&&v<a.t[i-1]))return
+   map=a.t
+  }catch(_){}
+ }
+ function ui(v){
+  if(v<=0)return v
+  if(v>=max)return 100
+  if(v<=map[1])return 1
+  if(v===map[50])return 50
+  let k=1
+  for(let i=2;i<100;i++)if(Math.abs(map[i]-v)<Math.abs(map[k]-v)||map[i]===map[k]&&Math.abs(i-v*100/max)<Math.abs(k-v*100/max))k=i
+  return k
+ }
+ function value(i){return map[Math.min(100,Math.max(0,Math.round(i)))]}
+ function step(v,d){
+  let n=value(ui(v)+d)
+  return Math.max(0,Math.min(max,d>0?Math.max(v+1,n):Math.min(v-1,n)))
+ }
+ function fit(samples,m,checkOnly=false){
+  // Reject noisy, flat or non-monotonic measurements. No extrapolated boost above the test ceiling.
+  let pts=[]
+  for(let [x,y] of samples){
+   if(!Number.isFinite(y))continue
+   let last=pts[pts.length-1]
+   if(last&&y<last[1]-2)return ''
+   if(!last||y>=last[1]+.8)pts.push([x,y])
+  }
+  if(pts.length<3)return ''
+  let [first,lo]=pts[0],[last,hi]=pts[pts.length-1]
+  if(hi-lo<6)return ''
+  if(checkOnly)return true
+  if(first>m*.25)return '' 
+  let end=Math.round(last*100/m),t=[0],j=1
+  if(end<4)return ''
+  let gap=m>=100&&last-first>=end-1?1:0
+  for(let i=1;i<=end;i++){
+   let db=lo+(hi-lo)*(i-1)/(end-1)
+   while(j<pts.length-1&&pts[j][1]<db)j++
+   let [x,y]=pts[j-1],[u,w]=pts[j]
+   let n=Math.round(x+(u-x)*(db-y)/(w-y))
+   t.push(Math.min(last-(end-i)*gap,Math.max(t[i-1]+gap,n)))
+  }
+  for(let i=end+1;i<=100;i++)t.push(Math.round(last+(m-last)*(i-end)/(100-end)))
+  return JSON.stringify({m,t})
+ }
+ return {load,ui,value,step,fit}
+})()
+
+const installedVersion=window.Preview&&Preview.appVersion&&Preview.appVersion()
+if(installedVersion){
+ document.getElementById('garageVersion').textContent='   /   '+installedVersion
+ document.getElementById('bleVersion').textContent=' · v'+installedVersion
+}
+const demoMode=!!(window.Preview&&Preview.enabled())
+const sim={on:true,vol:24,mode:5,eq:[8,7,7,7],preset:6,loud:0,mute:0,song:0,play:false,led:0,nav:false,dist:0,v:35,auto:true,ctx:null}
+let demoMeasure,demoBeat,demoClock,beatIndex=0
+function virtualSetup(){
+ window.Radio={
+  send:hex=>simulate(hex),media:k=>demoMedia(k),toggleFullscreen:()=>Preview.full(),orientation:n=>Preview.rotate(n),
+  sequence:()=>Preview.read('seq')||'0123456:3',save:x=>Preview.write('seq',x),
+  dynamic:()=>Preview.read('dyn'),remember:x=>Preview.write('dyn',x),
+  curve:()=>Preview.read('curve'),profile:x=>Preview.write('curve',x),
+  connect:on=>{state(on,on?'Bağlı':'Bağlantı kapalı');if(on)simSync();else demoMusic(false)},
+  begin:()=>{
+   clearTimeout(demoMeasure);eqNote('DEMO · Örnek ölçüm hesaplanıyor…')
+   demoMeasure=setTimeout(()=>{if(!measuring)return;const b=volume<=20?-5:volume>=45?7:1;eqResult(b,-3,b<0?1:b>5?-2:0,1)},1400)
+  },cancel:()=>clearTimeout(demoMeasure)
+ }
+ window.Car={
+  data:()=>Preview.read('data')||'{"gps":true,"spec":true,"boot":false,"odometer":131000}',
+  save:x=>Preview.write('data',x),brightness:()=>{},sources:(_,on)=>Preview.spectrumOn&&Preview.spectrumOn(!!on),automatic:()=>{},
+  permissions:k=>k==='sound'?Preview.soundPermission&&Preview.soundPermission():msg('Demo modunda izin gerekmiyor'),list:()=>paired([['DEMO','Fİ Audio']],'DEMO',false,false),
+  engine:()=>msg('Demo · Motor sesi kapalı'),speak:()=>{garage('speech');msg('Komutu örnek listeden seç')}
+ }
+}
+if(demoMode)virtualSetup()
+function switchDemo(){
+ if(measuring)return msg('Önce ölçümü durdur')
+ stopFX();if(demoMode)demoPause()
+ if(window.Preview)Preview.switchMode()
+}
+function simSync(){
+ if(!online)return
+ rx([8,sim.on?sim.mode:0])
+ if(!sim.on){demoMusic(false);return}
+ rx([4,3,sim.vol,63]);rx([9,1,sim.mute]);rx([4,4,sim.loud]);rx([11,sim.preset])
+ sim.eq.forEach((v,j)=>rx([10,j+1,v]))
+ demoTitle()
+}
+function simulate(hex){
+ let p=hex.match(/../g).map(x=>parseInt(x,16)),[a,b,v]=p
+ if(!sim.on&&a!==1){setTimeout(()=>{simSync();msg('Sanal teybi aç')},80);return}
+ if(a===1&&b===1){sim.on=!sim.on;setTimeout(simSync,100);return}
+ if(a===1&&b===3){setTimeout(simSync,100);return}
+ if(a===1&&b===2){demoMusic(v===1);return}
+ if(a===3){demoMedia(b===1?88:87);return}
+ if(a===4&&b<=3){sim.vol=Math.max(0,Math.min(63,b===3?v:sim.vol+(b===1?-1:1)));p=[4,3,sim.vol,63]}
+ if(a===4&&b===4){sim.loud^=1;p=[4,4,sim.loud]}
+ if(a===9){sim.mute^=1;p=[9,1,sim.mute]}
+ if(a===8){if(b===5&&sim.play)demoMusic(false);sim.mode=b;demoTitle()}
+ if(a===10)sim.eq[b-1]=v
+ if(a===11){sim.preset=b;if(b<6){let [x,y]=[[7,7],[8,9],[10,9],[8,8],[7,9],[9,7]][b];sim.eq[0]=x;sim.eq[1]=y}setTimeout(simSync,60);return}
+ if(a===14){sim.led=v-1;return}
+ setTimeout(()=>{if(online&&sim.on)rx(p)},55)
+}
+function demoTitle(){
+ if(realSong)return
+ if(sim.mode===5&&typeof Preview.media==='function'){
+  $('disc').removeAttribute('style');$('disc').textContent='♫'
+  track('','','','TELEFON',false)
+  return
+ }
+ const titles=['Gece Rotası','Sahil Yolu','Viraj']
+ track(sim.mode===4?['98.4 FM','102.2 FM','90.6 FM'][sim.song]:titles[sim.song],'131 • Demo müziği', '')
+ $('disc').textContent='131';$('disc').style.cssText='background:linear-gradient(140deg,#111,'+['#db453c','#4a69cb','#158377'][sim.song]+');color:white;font:bold italic 15px Arial'
+}
+function demoMedia(k){
+ if(typeof Preview.media==='function'&&(realSong||sim.mode===5||(!sim.play&&Preview.musicActive()))){
+  if(sim.play)demoMusic(false)
+  Preview.media(k)
+  return
+ }
+ if(!sim.on||!online)return msg('Sanal teybi aç')
+ if(k===85)demoMusic(!sim.play)
+ else {sim.song=(sim.song+(k===87?1:2))%3;beatIndex=0;demoTitle();demoMusic(true)}
+}
+function demoMusic(on){
+ sim.play=on;clearInterval(demoBeat);playing(on);audioNow=on
+ if(!on){if(sim.ctx)sim.ctx.suspend().catch(()=>{});spectrum(Array(24).fill(0));return}
+ try{
+  if(!sim.ctx)sim.ctx=new AudioContext()
+  sim.ctx.resume().catch(()=>{})
+ }catch(e){}
+ demoNote();demoBeat=setInterval(demoNote,[250,210,285][sim.song])
+}
+function demoNote(){
+ const j=beatIndex++%16,root=[55,65.406,49][sim.song],pitch=root*2**([0,3,7,5][Math.floor(j/4)]/12)
+ if(sim.mute||sim.vol===0){spectrum(Array(24).fill(0));return}
+ let energy=j%2?0.32:1
+ if(cfg.spec)spectrum(Array.from({length:24},(_,i)=>i<7?energy*85:18+50*Math.abs(Math.cos(i*.36+j*.48))))
+ const ctx=sim.ctx;if(!ctx)return
+ const sound=(f,amp,len,kick)=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+  osc.type=kick?'sine':'triangle';osc.frequency.setValueAtTime(f,t)
+  if(kick)osc.frequency.exponentialRampToValueAtTime(48,t+.11)
+  gain.gain.setValueAtTime(.00001,t);gain.gain.linearRampToValueAtTime(amp*sim.vol/63,t+.012)
+  gain.gain.exponentialRampToValueAtTime(.00001,t+len)
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+len+.01)
+ }
+ if(j%2===0){sound(134,.17,.19,true);sound(pitch,.13*(.55+sim.eq[0]/14+sim.loud*.15),.42,false)}
+ sound(pitch*[4,6,5,8][j%4],.062*(.5+sim.eq[1]/14),.31,false)
+}
+function fakeSpeed(){if(!cfg.gps)return
+ if(sim.auto)sim.v=Math.round(49+38*Math.sin(++sim.dist/13))
+ $('virtualSpeed').value=sim.v;bar($('virtualSpeed'));$('demoKph').textContent=sim.v+' km/sa'
+ fix(sim.v,Math.round(performance.now()+10000))
+}
+function demoResume(){
+ clearInterval(demoClock)
+ demoClock=setInterval(()=>{
+  if(document.hidden)return
+  fakeSpeed()
+  if(online&&sim.on&&sim.led===7)glow(colors[sim.dist%7])
+  const phone=realSong?realSong.live:!sim.play&&typeof Preview.musicActive==='function'&&Preview.musicActive()
+  pulse(sim.play||phone,sim.nav,true,true,true,cfg.spec)
+  if(mode!==5&&online&&run!==!!(sim.play||phone))playing(!!(sim.play||phone))
+  $('access').textContent=canRead?'Müzik bilgisi açık · Navigasyon simülasyonu':'Telefon müziği için bildirim erişimi ver'
+  $('gpsStatus').textContent='DEMO · Örnek hız verisi'
+
+ },900)
+}
+function demoPause(){finishRoad();clearInterval(demoClock);demoMusic(false);cancelEQ()}
+function bootDemo(){
+ document.body.classList.add('demo')
+ $('demoSwitch').setAttribute('aria-pressed','true');$('demoLabel').textContent='Demo modundan çık'
+ $('demoTools').hidden=false;$('demoCmd').hidden=false
+ $('virtualSpeed').oninput=e=>{sim.auto=false;sim.v=+e.target.value;fakeSpeed()}
+ $('fakeNav').onchange=e=>{sim.nav=e.target.checked}
+ $('demoTools').querySelector('button').onclick=()=>{sim.auto=true;fakeSpeed()}
+ $('demoCmd').onchange=e=>{if(e.target.value)voice(e.target.value);e.target.value=''}
+ $('drawer').querySelector('p').textContent='Sanal teyp · BT tuşları telefon müziğini yönetir'
+ document.querySelector('#sheet h3').textContent='Örnek ölçüm · DEMO'
+ document.querySelectorAll('#sheet p').forEach(p=>p.hidden=p.id!=='smartHelp')
+ $('sheet').querySelector('p').hidden=false
+ $('sheet').querySelector('p').textContent='Mikrofon kullanılmaz. Örnek verilerle bas ve tiz ayarlanır.'
+ $('readme').textContent='DEMO · Aşağıdaki ses çubuğundan üç farklı seviye seç. Ölçümler örnektir.'
+ $('instructions').textContent='DEMO · Örnek ölçüm. Gerçek ses analizi yapılmaz.'
+ $('fakeVolume').hidden=false
+ $('fakeVolume').oninput=e=>{sim.vol=toRadio(Scale45.value(+e.target.value));setVol(sim.vol);$('measLevel').textContent=e.target.value;bar(e.target)}
+ state(true,'Bağlı');simSync();fakeSpeed();demoResume()
+}
+
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
+const paths={power:'M12 2v10 M6 5a9 9 0 1 0 12 0',minus:'M4 12h16',plus:'M4 12h16M12 4v16',prev:'M3 4h3v16H3zM21 4L6 12l15 8z',next:'M18 4h3v16h-3zM3 4l15 8-15 8z',play:'M6 3l15 9-15 9z',pause:'M5 3h5v18H5zM14 3h5v18h-5z',home:'M3 10l9-8 9 8v11h-6v-7H9v7H3z',eq:'M3 5h5m4 0h9M3 12h11m4 0h3M3 19h4m4 0h10M8 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0',bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4',fx:'M3 10v4M8 5v14M13 2v20M18 7v10M22 10v4'}
+const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+all('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i)+b.innerHTML)
+let online=false,idx=0,volume=-1,mode=0,run=false,fx,timer,log=[],drag=false
+function showFull(on){fullOn=on;drawStatus();
+ $('full').setAttribute('aria-pressed',String(on))
+ $('fullLabel').textContent=on?'Tam ekrandan çık':'Tam ekran'
+ $('corners').setAttribute('d',on?'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')
+}
+function rotateTo(n){mark('rotation',n);menuToggle(false);Radio.orientation(n)}
+function menuToggle(open=$('drawer').hidden){
+ $('drawer').hidden=$('shade').hidden=!open
+ $('link').setAttribute('aria-expanded',String(open))
+}
+function page(i){menuToggle(false);idx=i;all('section').forEach((s,j)=>s.classList.toggle('visible',i===j));all('nav button').forEach((s,j)=>s.classList.toggle('chosen',i===j))}
+function back(){if(!$('rotary').hidden){$('rotary').hidden=true;return true}if(!$('deck').hidden){deck(false);return true}if(!$('bigSong').hidden){$('bigSong').hidden=true;return true}if(!$('garage').hidden){if(garageKey==="mainmenu")dismiss();else garage("");return true}if(!$('dynPanel').hidden){closeDyn();return true}if(!$('cabin').hidden){exitEQ();return true}if(!$('drawer').hidden){menuToggle(false);return true}if(idx){page(0);return true}return false}
+function msg(s){$('toast').textContent=s;$('toast').style.opacity=1;clearTimeout(timer);timer=setTimeout(()=>$('toast').style.opacity=0,2100)}
+function note(s){log.unshift(s);$('status').textContent=log.slice(0,8).join('\n');log.length=Math.min(8,log.length)}
+let ps=-1,syncTimer,waitTimer
+function power(n){if(n!==1)pendingMusic=null;if(n!==1&&batch)stopAll("Teyp bağlantısı değişti.",false,true);
+ ps=n;refresh45();clearTimeout(waitTimer);if(n===0||n===-1){forgetSync();if(n===0&&window.PhoneLevel)setVol(-1)}if(n===1)pairLevels()
+ $('power').dataset.s=n
+ $('ptext').textContent=({'-1':'Durum ?',0:'Kapalı',1:'Açık',2:'Bekle…'})[n]
+ $('power').setAttribute('aria-label',n===1?'Teybi kapat':n===0?'Teybi aç':'Teyp gücü')
+ if(n===1&&cfg.coverLed)setTimeout(matchLed,150);if(n===0){lastLed=-1;if(draft)discard();resetD();resetSwitches();stopFX()}
+}
+function togglePower(){
+ if(!online){menuToggle(true);return}
+ if(ps===2)return
+ stopFX()
+ if(send(1,1)){
+  power(2);clearTimeout(syncTimer)
+  syncTimer=setTimeout(()=>{if(online)send(1,3)},950)
+  waitTimer=setTimeout(()=>{power(-1);msg('Teyp durum bildirmedi')},3400)
+ }
+}
+const toggles=[-1,-1],waiting=[0,0],estimated=[false,false]
+let editing=-1
+function hideCal(){editing=-1;$('cal').hidden=true}
+function calibrate(i){
+ editing=i;$('ask').textContent='Teypte '+(i?'LOUD':'Sessiz')+' şu an hangi durumda?'
+ $('cal').hidden=false
+ $('cal').scrollIntoView({block:'nearest'})
+}
+function confirmValue(v){if(editing===1&&autoL)dynLoud(-1);if(editing>=0)displaySwitch(editing,v,true);hideCal()}
+function displaySwitch(i,v,guess=false){
+ clearTimeout(waiting[i]);waiting[i]=0
+ if(editing===i)hideCal()
+ toggles[i]=v;estimated[i]=guess
+ let el=$(i?'loud':'mute')
+ el.dataset.v=v;el.setAttribute('aria-pressed',v<0||v===2?'mixed':String(v===1))
+ el.querySelector('small').textContent=({'-1':'—',0:'Kapalı',1:'Açık',2:'Bekle…'})[v]+(guess?' *':'')
+ $('hint').textContent=estimated.some(Boolean)?'* Tahmini durum':toggles.includes(-1)?'— Durum bilinmiyor':''
+}
+function flip(i){if(i===1&&usingCurve&&base)return msg("Akıllı Ses → Gelişmiş ayarlar → Otomatik LOUD");if(i===1&&autoL)dynLoud(-1);
+ if(toggles[i]===2)return
+ if(!online)return msg('Önce teybe bağlan')
+ if(ps===0)return msg('Önce teybi aç')
+ const old=toggles[i]
+ if(!send(...(i?[4,4]:[9,1])))return
+ displaySwitch(i,2)
+ waiting[i]=setTimeout(()=>{
+  displaySwitch(i,old<0?-1:1-old,old>=0)
+  if(old<0&&idx===1)calibrate(i)
+ },750)
+}
+function resetSwitches(){hideCal();displaySwitch(0,-1);displaySwitch(1,-1)}
+function state(ok,s){if(ok!==online)newConnection(ok);online=ok;nightMode=null;dim();$('link').textContent=(demoMode?'DEMO · Fİ AUDIO · ':'Fİ AUDIO-APP · ')+s;$('link').style.setProperty('--dot',ok?'#53dfb3':'#ffa049');note(s);if(!ok){if(draft)discard();resetD();resetSwitches();clearTimeout(syncTimer);power(-1);stopFX();setVol(-1);setMode(0);playing(false);for(let j=1;j<5;j++)setEQ(j,-1);mark('presets',-1)}}
+const hex=p=>p.map(a=>a.toString(16).padStart(2,'0')).join('')
+function send(...p){if(demoMode&&!sim.on&&p[0]!==1){msg('Sanal teybi aç');return false}if(!online){msg('Bağlantı için üstteki cihaz adına dokun');return false}Radio.send(hex(p));note('→ '+hex(p));return true}
+function mark(id,n){[...$(id).children].forEach((a,i)=>a.classList.toggle('on',n===i))}
+function bar(el){el.style.setProperty('--p',el.value/el.max*100+'%')}
+let scale45='',fixed47=true
+const start47=m=>Math.max(1,Math.round(m*.40))
+function table47(m){
+ const first=start47(m)
+ const t=Array.from({length:101},(_,i)=>i?Math.round(first+(m-first)*(i-1)/99):0)
+ return JSON.stringify({m,t})
+}
+function use47(){
+ fixed47=$('floor47').checked;cfg.floor47=fixed47;storeDash()
+ refresh45();paintVolume();showPoints()
+ eqNote(fixed47?'BT sesinde 1. kademe eski 40/100.':'Önceki ses ölçeği etkin.')
+}
+function measured49(){
+ if(fixed47||!scale45)return null
+ try{let p=JSON.parse(scale45);return p.m===mediaMax&&p.auto49?p:null}catch(_){return null}
+}
+function map49(lo,mid,hi){
+ const t=[0]
+ for(let i=1;i<=100;i++)t.push(Math.round(i<=50?lo+(mid-lo)*(i-1)/49:mid+(hi-mid)*(i-50)/50))
+ return JSON.stringify({m:hi,t,auto49:true})
+}
+function mapped47(){return (fixed47||!!measured49())&&online&&ps===1&&mode===5&&pairedVolume}
+function radioPhone49(v){
+ const p=measured49()
+ if(p&&mode===5&&!batch){
+  for(let i of [1,50,100])if(toRadio(p.t[i])===v)return p.t[i]
+ }
+ return toPhone(v)
+}
+
+function refresh45(){
+ let data=fixed47&&mapped47()?table47(mediaMax):online&&ps===1&&mode===5&&pairedVolume?scale45:''
+ Scale45.load(mediaMax,data)
+ if(window.PhoneLevel&&PhoneLevel.publishScale)PhoneLevel.publishScale(demoMode?'':data)
+ $('floor47').checked=fixed47
+ $('measure45').hidden=fixed47
+ $('reset45').hidden=fixed47||!scale45
+ $('scaleHint').textContent=fixed47?'0 sessiz kalır. Tam kalibrasyon bu seçeneğin yerine ölçülen başlangıcı uygular.':scale45?'Ölçülen ses eğrisi kayıtlı. BT kaynağında uygulanır.':'Test sesi seçtiğin sınıra kadar çıkar. Ölçüm sırasında uygulamayı açık tut.'
+}
+function save45(data){
+ scale45=data
+ if(!demoMode&&window.PhoneLevel&&PhoneLevel.saveScale)PhoneLevel.saveScale(data)
+ refresh45();paintVolume();showPoints()
+}
+function scan45(combined=false){
+ if(batch||measuring||draft)return
+ if(!demoMode&&lastFix&&lastFix.k>3)return eqNote('Önce park et.')
+ let reason=ready44()
+ if(reason){
+  if(!$('confirmL').hidden){
+   $('confirmL').dataset.manual=combined?'0':'1'
+   $('extras44').open=false;$('sheet').scrollTop=0
+  }
+  return eqNote(reason.trim())
+ }
+ if(combined&&!demoMode&&$('warn49').hidden){
+  $('warn49').hidden=false;$('extras44').open=false;$('once').textContent='Tam ses testini başlat';eqNote('');return
+ }
+ $('warn49').hidden=true
+ let limit=combined?mediaMax:cap45(),grid=[]
+ if(fixed47&&limit<start47(mediaMax))return eqNote('Test sınırı başlangıç seviyesinin altında. Ses ayarı değişmedi.')
+ for(let value=!combined&&fixed47?start47(mediaMax):1;value<=limit;value++){
+  let raw=toRadio(value)
+  if(toPhone(raw)<=limit&&(!grid.length||grid[grid.length-1].raw!==raw))grid.push({raw,value})
+ }
+ if(combined){
+  for(let q of grid)if(toRadio(toPhone(q.raw))===q.raw)q.value=toPhone(q.raw)
+  grid[grid.length-1]={value:mediaMax,raw:63}
+ }
+ if(grid.length<4)return eqNote('Ölçüm için yeterli ses kademesi yok.')
+ let stops=[0]
+ for(let frac of combined?[.12,.24,.36,.46,.56,.64,.72,.8,.86,.90]:fixed47?[.40,.5,.6,.64,.68,.72,.76,.8]:[.06,.1,.15,.2,.25,.32,.42,.54,.67,.8]){
+  let pos=grid.findIndex(a=>a.value>=Math.round(frac*mediaMax))
+  if(pos!==-1&&!stops.includes(pos))stops.push(pos)
+ }
+ if(!combined&&!stops.includes(grid.length-1))stops.push(grid.length-1)
+ if(stops.length<3)return eqNote('Ölçüm için yeterli ses kademesi yok.')
+ pendingMusic=null;keepLimit();stopFX()
+ if(toggles[1]<0)displaySwitch(1,0,true)
+ $('confirmL').hidden=true;$('quietL').checked=false;view48()
+ batch={fixed:fixed47,combined,scan:true,stops,samples:[],last:-1,retries:0,live:liveOn,road:roadActive48,orig:shown,raw:volume,eq:currentEQ(),snapshot:settings(),scale:mediaMax,grid,points:[],play:audioCheck()===1}
+ clearTimeout(dTimer);dTimer=0
+ if(liveOn)endLive('Kalibrasyon sırasında canlı analiz duraklatıldı.')
+ $('phase46').textContent=combined?'1 / 2 · Ses eşiği ve eğrisi':'Ses eşiği ve eğrisi'
+ batchUI(true);$('stepProgress').max=stops.length+(combined?3:0);$('stepProgress').value=0
+ $('stepsLine').textContent='Ses eğrisi · Hazırlanıyor'
+ eqNote('Müzik duraklatılıyor…')
+ if(batch.play)Radio.transport(false)
+ if(combined&&!demoMode){
+  if(Radio.countdown)Radio.countdown()
+  let seconds=12
+  const tick=()=>{
+   if(!seconds){first44();return}
+   $('stepsLine').textContent='Başlamasına '+seconds--+' sn'
+   eqNote('Kabin boş kalsın. Durdurmak için ses tuşuna bas.')
+   later44(tick,1000)
+  }
+  tick()
+ }else later44(first44,batch.play?1200:150)
+}
+function volumeSample(db){
+ const c=batch
+ if(!c||!c.scan||!measuring)return
+ if(!valid44()||volume!==c.expected)return stopAll('Ayar değişti. Eğri korunuyor.')
+ eqBusy(false)
+ c.samples.push([c.grid[c.pos].value,db])
+ // Narrow the interval between the last undetected tone and the first stable one.
+ const tested=c.samples.length
+ const hits=c.samples.filter(p=>Number.isFinite(p[1])).sort((a,b)=>a[0]-b[0])
+ if(hits.length&&(hits.length===1||c.refining)){
+  const upper=c.grid.findIndex(a=>a.value===hits[0][0])
+  const lower=Math.max(-1,...c.samples.filter(p=>!Number.isFinite(p[1])&&p[0]<hits[0][0]).map(p=>c.grid.findIndex(a=>a.value===p[0])))
+  c.refining=upper-lower>1
+  if(c.refining)c.stops.splice(tested,0,Math.floor((lower+upper)/2))
+ }
+ $('stepProgress').max=c.stops.length+(c.combined?3:0)
+ $('stepProgress').value=tested
+ if(c.combined&&hits.length&&!c.refining){
+  c.floor=c.grid.findIndex(a=>a.value===hits[0][0])
+  c.top=c.grid.length-1
+  if(c.floor<0||c.top-c.floor<2)return stopAll('Üç ayrı seviye için yeterli aralık bulunamadı.')
+  c.stops.length=tested;$('stepProgress').max=tested+3
+  c.scan=false;c.threshold=hits[0][0]
+  $('phase46').textContent='2 / 2 · Ekolayzer'
+  $('stepsLine').textContent='İlk sinyal · '+Math.round(100*c.threshold/mediaMax)+'/100'
+  eqNote('İlk sinyal bulundu. Düşük seviye ölçülüyor…')
+  later44(next44,1150);return
+ }
+ if(tested<c.stops.length){later44(next44,550);return}
+ if(c.combined)return stopAll('İlk sinyal bulunamadı. Tam ses testi yapılmadı.')
+ const bad='Test sesi yeterince net ölçülemedi. Önceki ayarlar korundu.'
+ if(!hits.length||(!c.fixed&&!Scale45.fit(hits,mediaMax,true)))return stopAll(c.fixed?'Mikrofon test sesini ayırt edemedi. Başlangıç yine eski 40/100.':bad)
+ const data=c.fixed?'':Scale45.fit(hits,mediaMax)
+ if(!c.combined){
+  if(!data)return stopAll('İlk sinyal yüksek seviyede algılandı. Ani ses artışını önlemek için eğri korunuyor.')
+  stopAll(demoMode?'Demo · Örnek eğri uygulandı.':'Ölçüm tamamlandı. Yeni ses eğrisi açık.',true)
+  save45(data);return
+ }
+}
+function cap45(){return Math.max(1,Math.floor(+$('ceiling').value*mediaMax/100))}
+
+let mediaMax=63,phoneValue=-1,pairedVolume=false,echoes=[],echoTimer,shown=-1
+try{scale45=!demoMode&&window.PhoneLevel&&PhoneLevel.loadScale?PhoneLevel.loadScale():''}catch(_){}
+Scale45.load(mediaMax)
+const toPhone=v=>v<=0?v:Math.max(1,Math.round(v*mediaMax/63))
+const toRadio=v=>v<=0?v:Math.max(1,Math.round(v*63/mediaMax))
+function forgetSync(){
+ pairedVolume=false;echoes=[];clearTimeout(echoTimer)
+}
+function paintVolume(){
+ shown=volume<0?-1:pairedVolume&&phoneValue>=0?phoneValue:toPhone(volume)
+ $('vol').textContent=shown<0?'–':Scale45.ui(shown)
+ $('measLevel').textContent=shown<0?'—':Scale45.ui(shown)
+ $('volume').value=Math.max(0,Scale45.ui(shown));bar($('volume'));drawKnob()
+}
+function setVol(v){
+ if(v>63)return
+ onVolume(v);if(measuring&&draft&&v!==atVolume)cancelEQ()
+ volume=v;paintVolume();scheduleD()
+}
+function requestPhone(value){
+ if(value===phoneValue||!window.PhoneLevel)return
+ phoneValue=value;PhoneLevel.set(value)
+}
+function writeRadio(v){
+ if(!send(4,3,v))return false
+ if(pairedVolume){
+  echoes.push(v);clearTimeout(echoTimer)
+  echoTimer=setTimeout(()=>{echoes=[];if(online&&!demoMode)send(1,3)},1000)
+ }
+ setVol(v);return true
+}
+function pairLevels(){
+ if(!window.PhoneLevel||phoneValue<0||volume<0||!online||ps!==1||pairedVolume)return
+ pairedVolume=true;refresh45()
+ if(demoMode){sim.vol=toRadio(phoneValue);setVol(sim.vol);return}
+ if(mapped47()&&volume===toRadio(Scale45.value(1))&&phoneValue===Scale45.value(1)){paintVolume();return}
+ if(radioPhone49(volume)>phoneValue)writeRadio(Math.min(volume,toRadio(phoneValue)))
+ else requestPhone(radioPhone49(volume))
+ paintVolume()
+}
+function mediaLevel(value,max){
+ if(batch&&demoMode&&value!==batch.orig)stopAll('Demo durdu.',false,true)
+ const testing47=!!batch
+ if(batch&&!demoMode&&(max!==mediaMax||value!==phoneValue)){
+  const safe=Math.min(batch.orig,cfg.safeLevel)
+  stopAll("Ses elle değiştirildi.",false,true)
+  if(max===mediaMax&&value>safe){userLevel(safe);return}
+ }
+
+ if(max<1||value<0||value>max)return
+ let initial=phoneValue<0||mediaMax!==max
+ const old47=phoneValue
+ if(initial)forgetSync()
+ phoneValue=value;mediaMax=max;refresh45()
+ $('volume').max=$('fakeVolume').max=100
+ $('scale').textContent=$('knobScale').textContent='/ 100'
+ if(!pairedVolume){pairLevels();paintVolume();return}
+ if(!online||ps!==1||drag)return
+ if(!testing47&&!initial&&mapped47()&&!batch&&value>0&&value<Scale45.value(1)&&value!==old47&&
+    (old47===0||old47===Scale45.value(1))&&Math.abs(value-old47)<=Math.max(1,Math.ceil(max/15))){
+  const target=old47===0?Scale45.value(1):0
+  requestPhone(target);writeRadio(toRadio(target));return
+ }
+ let raw=toRadio(value)
+ if(raw!==volume)writeRadio(raw)
+ else paintVolume()
+}
+function volumeLimit(actual,requested){
+ if(requested!==phoneValue)return
+ mediaLevel(actual,mediaMax);msg('Android ses sınırını uyguladı')
+}
+function receivedLevel(v){
+ if(pendingMusic&&pendingMusic.raw===v)pendingMusic.ack=true
+ const testing47=!!batch
+ if(batch&&v===batch.expected)batch.confirmed=true
+ else if(batch&&v!==volume&&!echoes.includes(v)){
+  let safe=Math.min(batch.orig,cfg.safeLevel)
+  stopAll("Teyp sesi değişti.",false,true)
+  if(v>toRadio(safe)){userLevel(safe);return}
+ }
+
+ if(!pairedVolume){setVol(v);pairLevels();return}
+ let index=echoes.indexOf(v)
+ if(index>=0){
+  echoes.splice(0,index+1)
+  if(!echoes.length)clearTimeout(echoTimer)
+  return
+ }
+ // Translate the first and last click at the bottom of the physical knob.
+ if(!testing47&&mapped47()&&!batch&&v!==pendingVol&&v!==volume&&v>0&&v<toRadio(Scale45.value(1))){
+  const target=v>volume?Scale45.value(1):0
+  requestPhone(target);writeRadio(toRadio(target));return
+ }
+ if(v===pendingVol){if(pairedVolume)requestPhone(radioPhone49(v));setVol(v);return}
+ if(v===volume)return
+ echoes=[];clearTimeout(echoTimer)
+ requestPhone(mapped47()&&v===toRadio(Scale45.value(1))?Scale45.value(1):radioPhone49(v));setVol(v)
+}
+function userLevel(value){
+ if(!online||volume<0||ps===0){paintVolume();return msg('Önce teybi aç ve bağlan')}
+ value=Math.min(mediaMax,Math.max(0,value))
+ if(pairedVolume)requestPhone(value)
+ writeRadio(toRadio(value))
+}
+function step(d){
+ if(volume<0){send(4,d<0?1:2);return}
+ userLevel(Scale45.step(shown,d))
+}
+$('volume').oninput=e=>{drag=true;bar(e.target);$('vol').textContent=e.target.value}
+$('volume').onchange=e=>{drag=false;userLevel(Scale45.value(+e.target.value))}
+$('volume').onpointercancel=()=>{drag=false;paintVolume()}
+const modes=[5,4,2,3,6]
+function setMode(v){if(v!==5&&batch)stopAll("Kaynak değişti.",false,true);if(v!==5&&liveOn)endLive("Kaynak değişti.");if(measuring&&v!==5)cancelEQ();mode=v;refresh45();paintVolume();mark('modes',modes.indexOf(v))}
+function playing(v){document.querySelector('#home .car').classList.toggle('lit',v);run=v;$('miniPlay').innerHTML=icon(v?'pause':'play');$('play').innerHTML=icon(v?'pause':'play')}
+function media(d){if(demoMode){demoMedia(d===0?85:d>0?87:88);return}if(!online&&native){Radio.media(d===0?85:d>0?87:88);return}if(!online)return msg('Önce teybe bağlan');if(mode===5){Radio.media(d===0?85:d>0?87:88);return}if(d)send(3,d<0?1:2,0);else if(mode===4||mode===6)flip(0);else if(send(1,2,run?2:1))playing(!run)}
+const colors=['#ff342d','#20df64','#357aff','#ffdc31','#19daeb','#dd43ef','#ffffff','linear-gradient(120deg,#fc4,#f36,#38f)']
+function glow(v){theme(v)}
+function color(i){if(!send(14,0,i+1))return;cfg.hue=i===7?'#ff584f':colors[i];glow(i===7?'#ff584f':colors[i]);for(const k of ['palette'])[...$(k).children].forEach((b,j)=>b.classList.toggle('sel',i===j))}
+let seq=[],pos=0
+const names=['Kırmızı','Yeşil','Mavi','Sarı','Turkuaz','Mor','Beyaz']
+function stopFX(){clearInterval(fx);fx=null;$('cycle').textContent='Başlat';$('fxstatus').textContent=''}
+function tick(){color(seq[pos]);pos=(pos+1)%seq.length}
+function schedule(){clearInterval(fx);fx=setInterval(tick,+$('speed').value*1000)}
+function cycle(){
+ if(fx)return stopFX()
+ if(!online)return msg('Önce teybe bağlan')
+ if(ps===0)return msg('Önce teybi aç')
+ if(new Set(seq).size<2)return msg('En az iki farklı renk seç')
+ pos=0;tick();schedule();$('cycle').textContent='Durdur';$('fxstatus').textContent='Çalışıyor'
+}
+function save(){if(window.Radio&&Radio.save)Radio.save(seq.join('')+':'+$('speed').value)}
+function changeSeq(a){
+ if(a.length>16)return msg('En fazla 16 adım')
+ stopFX();seq=a;$('order').innerHTML=''
+ seq.forEach((v,i)=>add($('order'),'<i style="--c:'+colors[v]+';--ink:'+([0,2,5].includes(v)?'white':'black')+'">'+(i+1)+'</i>',()=>changeSeq(seq.filter((_,j)=>j!==i))).setAttribute('aria-label',names[v]+' sil'))
+ save()
+}
+$('speed').oninput=e=>{bar(e.target);$('seconds').textContent=e.target.value+' sn';if(fx)schedule();save()}
+function loadSeq(){
+ let saved=window.Radio&&Radio.sequence?Radio.sequence():'0123456:3'
+ let [a,b]=saved.split(':');$('speed').value=b
+ $('seconds').textContent=b+' sn';bar($('speed'));changeSeq([...a].map(Number))
+ names.forEach((s,i)=>add($('pick'),'<i style="--c:'+colors[i]+'"></i>',()=>changeSeq([...seq,i])).setAttribute('aria-label',s+' ekle'))
+ $('seqbox').ontoggle=()=>{if($('seqbox').open)$('seqbox').scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function add(el,label,fn){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;el.append(b);return b}
+;['Ana ekran','Ekolayzer','Aydınlatma'].forEach((s,i)=>add(document.querySelector('nav'),icon(['home','eq','bulb','fx'][i])+s,()=>page(i)))
+;['BT','FM','USB','SD','AUX'].forEach((s,i)=>add($('modes'),s,()=>{if(send(8,modes[i]))setMode(modes[i])}))
+;['Normal','Pop','Rock','Caz','Klasik','Country','Özel'].forEach((s,i)=>add($('presets'),s,()=>{if(base)offD(true);if(send(11,i))mark('presets',i)}))
+;['Kırmızı','Yeşil','Mavi','Sarı','Turkuaz','Mor','Beyaz','Otomatik'].forEach((s,i)=>{for(let k of ['palette'])add($(k),'<i style="--c:'+colors[i]+'"></i>'+(k==='palette'?s:''),()=>{stopFX();color(i)}).setAttribute('aria-label',s)})
+let roadActive48=false
+let openedScale=0,pendingMusic=null,batch=null,liveOn=false,lowTrim=0,highTrim=0,prevLow=0,prevHigh=0,overload=false,roadNoise=0,roadAt=0
+function limitChanged(){
+ const cap=$('ceiling')
+ $('capLabel').textContent=cap.value+' / 100'
+ bar(cap)
+}
+function showSmart(){
+ $('warn49').hidden=true
+ openedScale=mediaMax
+ $('extras44').open=false
+ let cap=$('ceiling')
+ cap.max=80
+ cap.min=18
+ cap.value=cfg.limitScale===mediaMax?Math.round(cfg.safeLevel*100/mediaMax):Math.round(shown*100/mediaMax);refresh45()
+ limitChanged()
+ $('quietL').checked=false
+ $('confirmL').hidden=true
+ view48()
+ $('smartHelp').textContent=demoMode?'Demo · Önce ses eşiği, sonra üç EQ seviyesi örnek verilerle ölçülür.':'Müzik duraklar. Önce mikrofonun algıladığı en düşük ses bulunur. Ardından düşük, orta ve yüksek seste EQ ölçülür. Ses tuşuyla durdurabilirsin.'
+}
+function keepLimit(){
+ cfg.limitScale=mediaMax;cfg.safeLevel=cap45();storeDash()
+}
+function batchUI(b){
+ if(b)$('extras44').open=false
+ for(let id of ['smartInputs','extras44'])$(id).hidden=b
+ $('stop44').hidden=$('steps44').hidden=!b
+ $('sheet').scrollTop=0
+}
+function audioCheck(){return demoMode?0:Radio.checkAudio()}
+function ready44(){
+ if(!online||ps!==1||mode!==5||volume<1||(!demoMode&&(!pairedVolume||mediaMax!==openedScale)))return 'BT kaynağını aç ve ses eşlemesini bekle.'
+ if(toggles[0]>0)return 'Sessiz modunu kapat.'
+ if(toggles[1]>0)return 'Önce teypten LOUD’u kapat.'
+ if(toggles[1]<0&&!$('quietL').checked){$('confirmL').hidden=false;$('once').textContent='LOUD kapalı, başlat'}
+ if(toggles[1]<0&&!$('quietL').checked)return ' '
+ if(currentEQ().includes(-1))return 'Bas ve tiz değerlerini eşitle.'
+ let s=audioCheck()
+ if(s===-1){Car.permissions('sound');return 'Mikrofon izni verdikten sonra tekrar dene.'}
+ if(s<0)return 'Tek bir Bluetooth medya cihazı bağla ve aramayı bitir.'
+ return ''
+}
+function later44(fn,ms){
+ let c=batch
+ clearTimeout(c.timer)
+ c.timer=setTimeout(()=>{if(batch===c)fn()},ms)
+}
+function start48(){
+ if(!$('confirmL').hidden){
+  $('quietL').checked=true
+  if($('confirmL').dataset.manual==='1')return scan45()
+ }
+ if(autoL&&lastL===1&&toggles[1]===1&&(!lastFix||lastFix.k<=3||demoMode))changeLoud(0)
+ calibrateAll()
+}
+function calibrateAll(){scan45(true)}
+function view48(){
+ const active=!!(base&&usingCurve)
+ $('status48').hidden=!active
+ $('once').textContent=active?'Yeniden ayarla':'Otomatik ayarla'
+ $('state48').textContent=liveOn?'Profil ve mikrofon açık':'Ses profili açık'
+ $('master48').textContent=liveOn?'Analizi durdur':'Analizi aç'
+ $('master48').hidden=demoMode
+ $('guard44').checked=cfg.guard44!==false
+ $('listen44').checked=cfg.listen48!==false
+ $('loud44').checked=cfg.loud48!==false
+ $('road44').checked=cfg.road48!==false
+ $('notice48').textContent=demoMode?'Demo · Telefonun sesi değişmez.':'Özel EQ’yu seç. Son ölçüm tam seste yapılır.'+(cfg.listen48!==false&&!liveOn?' Sonrasında mikrofon ön planda açık kalır.':'')
+}
+function pref48(input){
+ const key={listen44:'listen48',loud44:'loud48',road44:'road48',guard44:'guard44'}[input.id]
+ cfg[key]=input.checked;storeDash()
+ if(base&&usingCurve&&!batch){
+  if(input.id==='loud44'){
+   if(!input.checked||toggles[1]===0)smartLoud()
+   else if(!autoL)eqNote('LOUD takibi, kapalı olduğu doğrulanınca başlar.')
+  }
+  if(input.id==='listen44')master48Click(input.checked)
+  if(input.id==='road44'&&liveOn)roadChange()
+  scheduleD()
+ }
+ view48()
+}
+function master48Click(on=!liveOn){
+ if(!on)endLive('Canlı analiz durdu.')
+ else{
+  cfg.listen48=true;storeDash()
+  $('listen44').checked=true;toggleLive()
+  if(liveOn&&cfg.gps&&cfg.road48!==false){$('road44').checked=true;roadChange()}
+  if(!liveOn)eqNote($('liveText').textContent)
+ }
+ view48()
+}
+function run48(){
+ if(cfg.loud48!==false&&!autoL&&toggles[1]===0)dynLoud(0)
+ if(!demoMode&&cfg.listen48!==false)master48Click(true)
+ view48()
+}
+
+function first44(){
+ if(audioCheck()!==0)return stopAll('Müziği duraklatıp tekrar dene.')
+ if(batch.combined&&!demoMode&&Radio.armTest&&!Radio.armTest())return stopAll('Ses çıkışı ayrılamadı. Test başlatılmadı.')
+ if(base){
+  if(!valid44())return stopAll('Ayarlar değişti.')
+  pairEQ(base);batch.eq=currentEQ();batch.snapshot=settings()
+  later44(next44,850)
+ }else next44()
+}
+function next44(){
+ let c=batch,j=c.points.length
+ if(c.scan){c.pos=c.stops[c.samples.length];go44();return}
+ let aim=j===0?c.floor:c.top
+ if(j===1){
+  let mid=Math.round((c.values[0]+mediaMax)/2),raw=toRadio(mid)
+  aim=c.grid.findIndex(q=>q.raw===raw)
+  if(aim<=c.last||aim>=c.top)return stopAll('Orta seviye ayrı bir kademeye denk gelmedi.')
+  c.grid[aim]={raw,value:mid}
+ }
+ c.pos=aim;c.retries=0
+ go44()
+}
+function valid44(){
+ return online&&mode===5&&ps===1&&batch.scale===mediaMax&&batch.snapshot===settings()&&toggles[1]===0&&toggles[0]<=0&&(demoMode||!lastFix||lastFix.k<=3)
+}
+function go44(){
+ let c=batch
+ if(!valid44()||audioCheck()!==0)return stopAll('Ses, müzik veya bağlantı değişti.')
+ if(!demoMode&&c.combined&&Radio.testReady&&!Radio.testReady())return stopAll('Test durdu.')
+ let dest=c.grid[c.pos],j=c.points.length
+ let v=volume<dest.raw?Math.min(dest.value,shown+Math.max(1,Math.floor(mediaMax/24))):dest.value
+ let raw=toRadio(v)
+ if(raw===volume&&raw!==dest.raw){v=Math.min(dest.value,v+1);raw=toRadio(v)}
+ if(raw===dest.raw)v=dest.value
+ $('stepsLine').textContent=(j+1)+'/3 · '+['Düşük','Orta','Yüksek'][j]+' · Ses '+Math.round(v*100/mediaMax)+' / 100'
+ if(c.scan)$('stepsLine').textContent='Ölçüm '+(c.samples.length+1)+' / '+c.stops.length+' · '+Math.round(v*100/mediaMax)+'/100'
+ eqNote('Ses ayarlanıyor…')
+ c.expected=raw
+ c.confirmed=raw===volume&&c.confirmed!==false
+ if(demoMode){sim.vol=raw;phoneValue=v;setVol(raw);c.confirmed=true}
+ else if(!c.confirmed||shown!==v)userLevel(v)
+ later44(()=>{
+  if(!c.confirmed||volume!==raw)return stopAll('Teyp ses seviyesini doğrulamadı.')
+  if(raw!==dest.raw||v!==dest.value)return go44()
+  if(!valid44()||audioCheck()!==0)return stopAll('Koşullar değişti.')
+  if(c.combined&&!demoMode&&Radio.testReady&&!Radio.testReady())return stopAll("Test durdu.")
+  if(!demoMode&&PhoneLevel.current&&PhoneLevel.current()!==v)return stopAll('Telefon sesi doğrulanamadı.',false,true)
+  prior=c.eq;eqBusy(true);eqNote('Ortam ölçülüyor…')
+  later44(()=>stopAll('Ölçüm zaman aşımına uğradı.'),13000)
+  if(c.scan){
+   if(demoMode)setTimeout(()=>{if(batch===c)volumeSample(v<mediaMax*.17?null:-64+48*v/mediaMax)},400)
+   else Radio.scanVolume()
+  }else Radio.begin()
+ },demoMode?120:raw===dest.raw?1700:1200)
+}
+function retry44(reason){
+ let c=batch
+ eqBusy(false)
+ if(!c.scan&&!c.points.length&&['Orta frekans referansı yetersiz.','Bas ve tiz için güvenilir sinyal yok.'].includes(reason)&&c.retries<4&&c.pos<c.top-2){
+  c.pos++
+  c.retries++;eqNote('Sinyal zayıf. Biraz daha yüksek seviyede tekrar ölçülecek.')
+  later44(go44,800)
+ }else stopAll(reason)
+}
+function got44(next){
+ let c=batch
+ if(!valid44()||volume!==c.expected)return stopAll('Ayar değişti. Profil korunuyor.')
+ eqBusy(false);c.last=c.pos
+ if(!c.values)c.values=[]
+ c.values.push(shown)
+ if(volume>=50)next=next.map((v,i)=>Math.min(c.eq[i],v))
+ c.points.push([volume,...next])
+ $('stepProgress').value=c.stops.length+c.points.length
+ if(c.points.length<3){later44(next44,350);return}
+ c.newScale=map49(c.values[0],c.values[1],mediaMax)
+ stopAll('Ölçüm tamamlandı.',true)
+}
+function stopAll(reason,success=false,manual=false){
+ let c=batch;if(!c)return
+ if(!success&&c.expected!=null){
+  const phase=c.scan?'Ses taraması':['Düşük ses','Orta ses','Tam ses'][c.points.length]
+  reason=phase+' · '+Math.round(c.expected*100/63)+'/100 — '+reason
+ }
+ batch=null;clearTimeout(c.timer)
+ if(measuring){Radio.cancel();eqBusy(false)}
+ batchUI(false)
+ let ok=online&&ps===1&&mode===5&&c.scale===mediaMax
+ let restore=Math.min(c.orig,cfg.safeLevel,Math.floor(mediaMax*.8))
+ if(demoMode){sim.vol=c.raw;phoneValue=c.orig;setVol(c.raw)}
+ else if(ok&&((!manual&&audioCheck()===0)||(c.combined&&shown>restore))){
+  let v=success?restore:Math.min(restore,shown)
+  if(v!==shown||c.combined&&c.expected===63)userLevel(v)
+ }
+ if(!demoMode&&c.combined&&Radio.endTest)Radio.endTest()
+ if(success&&ok&&!c.scan){
+  if(c.newScale){fixed47=false;cfg.floor47=false;storeDash();save45(c.newScale)}
+  curve=c.points;undo=null;enableCurve();showSmart()
+ }else if(base&&ok)scheduleD()
+ if(success&&ok&&c.combined)run48()
+ else if(success&&ok&&c.live){
+  $('listen44').checked=true;toggleLive()
+  if(c.road&&liveOn){$('road44').checked=true;roadChange()}
+ }
+ if(success&&ok&&c.combined)reason=(demoMode?'Demo · ':'')+'1 / 50 / 100 için eski seviyeler '+c.values.map(n=>Math.round(100*n/mediaMax)).join(' / ')+'.'+(!demoMode&&!liveOn&&cfg.listen48!==false?' Mikrofon açılamadı.':'')
+ if(success&&c.partial)reason+=' '+c.partial.join(' · ')+'. Ölçülemeyen bantlarda önceki ayar kullanıldı.'
+ if(!success){view48();if(c.combined&&!reason.includes('korundu'))reason+=' Profil değişmedi.'}
+ if(!success&&!demoMode&&c.play)reason+=' Müziği elle devam ettir.'
+ eqNote(reason)
+ if(success&&ok&&c.play&&!demoMode){
+  const token=pendingMusic={raw:toRadio(restore),ack:c.expected===toRadio(restore)&&c.confirmed}
+  setTimeout(()=>{
+   if(pendingMusic!==token)return
+   pendingMusic=null
+   if(!batch&&online&&mode===5&&ps===1&&!measuring&&audioCheck()===0&&(!PhoneLevel.current||PhoneLevel.current()===restore)){
+    if(token.ack&&shown===restore&&volume===token.raw)Radio.transport(true)
+    else eqNote('Profil kaydedildi. Dönüş sesi doğrulanamadı, müzik duraklatıldı.')
+   }
+  },1900)
+ }
+}
+function smartPause(){
+ pendingMusic=null
+ stopAll('Kalibrasyon durdu. Uygulamayı ön planda tut.')
+ if(liveOn){endLive('Analiz durdu. Yeniden açabilirsin.');view48()}
+}
+function smartLoud(){
+ if(!$('loud44').checked){if(autoL)changeLoud(lStart);dynLoud(-1);scheduleD();return}
+ if(toggles[1]<0&&$('quietL').checked)displaySwitch(1,0,true)
+ if(!base||!online||ps!==1||toggles[1]!==0){
+  $('loud44').checked=false;return eqNote('Profili aç ve teybin LOUD ayarını kapat.')
+ }
+ dynLoud(0)
+}
+function roadChange(){
+ roadActive48=false
+ if($('road44').checked){
+  if(!liveOn||!cfg.gps||demoMode){$('road44').checked=false;return eqNote('Gerçek bağlantıda GPS ve canlı analizi aç.')}
+  roadActive48=true;keepLimit();$('roadText').textContent='GPS bekleniyor · Sınır '+Math.round(cfg.safeLevel*100/mediaMax)
+ }else{$('roadText').textContent='Telafi kapalı';roadNoise=0}
+ autoVolume()
+}
+function toggleLive(){
+ if(!$('listen44').checked)return endLive('Canlı analiz kapalı.')
+ if(!base||!usingCurve||!online||ps!==1||mode!==5||demoMode)return endLive('Gerçek BT bağlantısında ölçülen profili aç.')
+ let s=audioCheck()
+ if(s<0){if(s===-1)Car.permissions('sound');return endLive('Mikrofon iznini ve Bluetooth medya çıkışını kontrol et.')}
+ liveOn=true;Car.live(true);$('liveText').textContent='Mikrofon açık · Müzik bekleniyor…'
+}
+function liveFailed(){endLive('Mikrofon veya Bluetooth çıkışı kullanılamıyor.');view48();eqNote('Canlı analiz durdu. Ses profili korunuyor.')}
+function endLive(text){
+ if(liveOn){liveOn=false;Car.live(false)}
+ $('listen44').checked=false;$('liveText').textContent=text
+ if(roadActive48){$('road44').checked=false;roadChange()}
+ lowTrim=highTrim=prevLow=prevHigh=roadNoise=0;overload=false;scheduleD()
+}
+function listenWindow(play,count,lo,hi,clips,db){
+ if(!liveOn)return
+ if(!base||!usingCurve||mode!==5||!online||ps!==1)return endLive('Profil veya kaynak değişti.')
+ let ready=play>=52&&count>=32
+ const trim=(a,b)=>a>7&&b>7?-1:a< -7&&b< -7?1:0
+ lowTrim=ready?trim(lo,prevLow):0;highTrim=ready?trim(hi,prevHigh):0
+ prevLow=ready?lo:0;prevHigh=ready?hi:0
+ overload=play>32&&clips>=3
+ if(play===0&&db> -85){roadNoise=db> -45?2:db> -57?1:0;roadAt=Date.now()}
+ $('liveText').textContent=overload?'Mikrofonda aşırı seviye · Sesi azalt.':ready?'Mikrofon + telefon · Bas Δ '+lowTrim+' / Tiz Δ '+highTrim:play?'Dijital referans yetersiz · Profil korunuyor.':'Müzik bekleniyor · Ortam '+db+' dBFS'
+ scheduleD();autoVolume()
+}
+
+let measuring=false,prior=null,undo=null
+function eqNote(s){if(draft){$('report').textContent=s;return}$('feedback').textContent=s}
+function eqBusy(b){$("smartInputs").hidden=!!batch||b;measuring=b;$('toProfile').hidden=b;if(draft)showPoints();$('abortEQ').hidden=!b;$('startEQ').hidden=b;$('undoEQ').hidden=b||!undo}
+function eqFail(s){if(batch)return retry44(s);eqBusy(false);eqNote(s)}
+function cancelEQ(){if(batch)return stopAll("Test durdu.");if(measuring){Radio.cancel();eqFail('Ölçüm iptal edildi.')}}
+function exitEQ(){stopAll("Durduruldu.");cancelEQ();$('cabin').hidden=true}
+function openEQ(){showSmart();$('cabin').hidden=false;eqBusy(false);$('sheet').scrollTop=0;eqNote('')}
+function currentEQ(){return [1,2].map(i=>$('v'+i).textContent==='—'?-1:+$('e'+i).value)}
+function runEQ(){if(batch)return
+ if(base){offD(true);return eqNote('Dinamik EQ kapatıldı. Ayarlar eşitlenince tekrar ölç.')}
+ if(!online||ps===0||mode!==5)return eqFail('Teybi açıp BT kaynağını seç.')
+ if(toggles[0]===1)return eqFail('Sessiz modunu kapat.')
+ if(volume===0)return eqFail('Ses sıfırda. Düşük bir ses düzeyi seç.')
+ prior=currentEQ()
+ if(prior.includes(-1)){send(1,3);return eqFail('Bas ve tiz henüz okunmadı. Eşitleme istendi. Gerekirse iki değeri de elle ayarla.')}
+ stopFX();eqBusy(true);eqNote('Mikrofon hazırlanıyor…');Radio.begin()
+}
+function pairEQ(arr){arr.forEach((v,i)=>{if(send(10,i+1,v))setEQ(i+1,v)})}
+function restoreEQ(){if(base)offD(false);if(!online||ps===0)return eqNote('Önce teybe bağlan.');if(undo){pairEQ(undo);undo=null;eqFail('Eski bas ve tiz ayarları gönderildi.')}}
+function eqResult(b,t,db,dt){
+ if(!measuring)return
+ if(!online||mode!==5||ps===0||String(currentEQ())!==String(prior))return eqFail('Ölçüm sırasında ayarlar değişti. Tekrar dene.')
+ const absent=[b===null,t===null]
+ if(absent.every(Boolean))return eqFail('Bas ve tiz için güvenilir sinyal yok.')
+ const previous=batch&&base&&usingCurve&&curve?interpolate(curve,volume):prior
+ let next=prior.map((v,i)=>absent[i]?previous[i]:Math.max(0,Math.min(14,v+[db,dt][i])))
+ if(batch&&absent.some(Boolean)){
+  if(!batch.partial)batch.partial=[]
+  batch.partial.push(['Düşük','Orta','Tam'][batch.points.length]+' seste '+(absent[0]?'bas':'tiz')+' zayıf')
+ }
+ if(batch)return got44(next);if(draft){recordPoint(next);if(absent.some(Boolean))$('report').textContent+=' '+(absent[0]?'Bas':'Tiz')+' ölçülemedi, önceki değer kullanıldı.';return}
+ let txt='Bas '+(b===null?'ölçülemedi':b+' dB')+' · Tiz '+(t===null?'ölçülemedi':t+' dB')+'.\n'
+ if(String(next)===String(prior))return eqFail(txt+'Ayarlar korundu.')
+ undo=prior.slice();pairEQ(next)
+ eqFail(txt+'Gönderildi · Bas '+(prior[0]-7)+' → '+(next[0]-7)+'   Tiz '+(prior[1]-7)+' → '+(next[1]-7))
+}
+function setEQ(i,v){if(v>14)return;let el=$('e'+i);el.value=v<0?7:v;bar(el);$('v'+i).textContent=v<0?'—':(v>7?'+':'')+(v-7)}
+;['Bas','Tiz','Balans · Sol / Sağ','Fader · Arka / Ön'].forEach((name,j)=>{let i=j+1;$('eqs').insertAdjacentHTML('beforeend','<div class=row>'+name+'<b id=v'+i+'></b></div><input aria-label="'+name+'" id=e'+i+' type=range min=0 max=14>');let e=$('e'+i);e.oninput=()=>{let val=+e.value;if(i<=2&&base){offD(true);msg('Dinamik EQ kapatıldı')}setEQ(i,val)};e.onchange=()=>{if(!send(10,i,+e.value))setEQ(i,-1)};setEQ(i,-1)})
+function rx(p){note('← '+hex(p));let [a,b,v]=p;if(a===4&&b===3&&v<=63&&!drag)receivedLevel(v);if(a===8&&b<=12){power(b===0?0:1);setMode(modes.includes(b)?b:0)}if(a===8&&b===0){stopFX();setMode(0);msg('Teyp kapalı')}if(a===1&&b===2)playing(v===1);if(a===10&&b>=1&&b<=4&&v<=14){let empty=currentEQ().includes(-1);setEQ(b,v);if(empty&&!currentEQ().includes(-1))scheduleD()}if(a===11&&b<=6)mark('presets',b);if(a===9&&b===1&&v<=1)displaySwitch(0,v);if(a===4&&b===4&&p.length===3&&v<=1){if(autoL&&v!==lastL)dynLoud(-1);displaySwitch(1,v,!demoMode)}}
+let base=null,dTimer=0,dBand=null,autoL=false,lastL=null,lStart=null,lastMove=0
+const savedDyn=window.Radio&&Radio.dynamic?Radio.dynamic():''
+if(/^[0-9a-e]{2}$/.test(savedDyn))base=[...savedDyn].map(x=>parseInt(x,16))
+let curve=null,usingCurve=false,draft=null,atVolume=-1,initialSettings=null
+try{
+ const cfg=JSON.parse(Radio.curve())
+ if(cfg&&cfg.points.length===3&&cfg.points.every((p,j)=>p.length===3&&p.every(Number.isInteger)&&p[0]>0&&p[0]<=63&&(!j||p[0]>cfg.points[j-1][0])&&p.slice(1).every(x=>x>=0&&x<=14))){
+  curve=cfg.points;usingCurve=!!(cfg.active&&base)
+ }
+}catch(e){}
+function saveCurve(){if(window.Radio&&Radio.profile)Radio.profile(JSON.stringify({points:curve||[],active:usingCurve&&!!base}))}
+function interpolate(points,v){
+ const [a,b]=v<=points[1][0]?points.slice(0,2):points.slice(1)
+ let f=Math.max(0,Math.min(1,(v-a[0])/(b[0]-a[0])))
+ return [1,2].map(k=>Math.round(a[k]+f*(b[k]-a[k])))
+}
+function showPoints(){
+ let pts=draft||curve||[]
+ $('curveGrid').innerHTML=['Düşük','Orta','Yüksek'].map((s,j)=>{
+ let p=pts[j]
+ return '<div><small>'+s+'</small><strong>'+(p?Scale45.ui(radioPhone49(p[0])):'—')+'</strong><small>'+(p?'Bas '+(p[1]-7)+' · Tiz '+(p[2]-7):'Bekliyor')+'</small></div>'
+ }).join('')
+ $('measLevel').textContent=volume<0?'—':Scale45.ui(shown)
+ $('curveRead').textContent=usingCurve&&base?'Ölçülen profil açık':draft?'Kalibrasyon · '+pts.length+'/3':curve?'Kayıtlı profil':'Mikrofonla kalibrasyon'
+ $('sampleBtn').textContent=draft?['Düşük sesi ölç','Orta sesi ölç','Yüksek sesi ölç'][draft.length]:(curve?'Yeniden ölç':'Kalibrasyonu başlat')
+ $('sampleBtn').hidden=measuring||!!base
+ $('discard').hidden=!draft||measuring
+ $('stopTest').hidden=!draft||!measuring
+ $('useCurve').hidden=!curve||!!draft||!!base
+ $('standard').hidden=!!draft||!!base
+ $('dynToggle').hidden=!base
+ if(usingCurve&&base&&(!online||volume<0||dBand===null))$('dynRead').textContent=online&&volume>=0?'Hedef · Bas '+(interpolate(curve,volume)[0]-7)+' / Tiz '+(interpolate(curve,volume)[1]-7):'Bağlantı bekleniyor'
+ if(!base)$('dynRead').textContent=''
+ $('autoLbox').hidden=!base||usingCurve
+ $('instructions').hidden=!!base
+ $('measureIntro').hidden=!!draft||!!base
+ $('readme').hidden=!draft
+ $('curveInfo').hidden=!curve||!!draft
+}
+function prep(){
+ if(base)return
+ if(!draft){draft=[];initialSettings=null;$('report').textContent='İlk seviyeyi teybin düğmesinden seç.';showPoints();return}
+ if(volume<1)return eqNote('Teybin ses seviyesini kontrol et.')
+ if(draft.length&&volume<=draft[draft.length-1][0])return eqNote('Önceki ölçümden daha yüksek, rahat bir seviye seç.')
+ if(toggles[1]===1||toggles[1]===2)return eqNote('Önce LOUD’u kapat.')
+ if(initialSettings&&initialSettings!==settings())return eqNote('Ayarlar değişti. Kalibrasyonu sıfırla.')
+ atVolume=volume
+ runEQ()
+}
+function settings(){return [1,2,3,4].map(i=>$('v'+i).textContent).join(',')}
+function recordPoint(next){
+ if(atVolume!==volume||!draft||initialSettings&&initialSettings!==settings())return eqFail('Koşullar değişti. Adımı tekrarla.')
+ initialSettings=settings()
+ draft.push([volume,...next]);eqBusy(false)
+ if(draft.length<3){eqNote('Ölçüm alındı. Teypten '+(draft.length===1?'orta':'yüksek ama rahat')+' seviyeyi seç.');showPoints();return}
+ curve=draft;draft=null;saveCurve();undo=null
+ $('report').textContent='Üç ölçüm kaydedildi. Geçişler artık bu profile bağlı.'
+ enableCurve()
+}
+function enableCurve(){
+ if(!online||ps===0||volume<0||currentEQ().includes(-1)){send(1,3);return msg('Bağlanıp ayarları eşitle.')}
+ if(toggles[1]===1||toggles[1]===2)return msg('Önce LOUD’u kapat')
+ base=currentEQ();usingCurve=true;saveDyn();dynView();scheduleD()
+}
+function discard(){cancelEQ();draft=null;initialSettings=null;$('report').textContent='';showPoints()}
+
+function saveDyn(){saveCurve();if(window.Radio&&Radio.remember)Radio.remember(base?base.map(n=>n.toString(16)).join(''):'')}
+function dynView(){
+ const v=base&&online&&volume>=0&&ps!==0&&dBand!==null
+ $('dynBtn').classList.toggle('enabled',!!base)
+ $('dynBtn').setAttribute('aria-pressed',String(!!base))
+ $('dynBtn').textContent=base?'Dinamik · Açık':'Dinamik EQ'
+ $('dynToggle').textContent=base?'Kapat ve eski ayara dön':'Dinamik EQ’yu aç'
+ $('dynRead').textContent=!base?'Kapalı · Mevcut bas ve tiz temel alınır.':(v?['Düşük','Normal','Yüksek','En yüksek'][dBand]:'Beklemede')+' · Temel bas '+(base[0]-7)+' / tiz '+(base[1]-7)
+ showPoints()
+ $('autoLstate').textContent=autoL?'Takip açık · Tahmini':'İsteğe bağlı · Teypteki LOUD durumunu seç'
+ $('lOff').hidden=$('lOn').hidden=autoL
+ $('lStop').hidden=!autoL
+}
+function openDyn(){if(demoMode){$('fakeVolume').value=Scale45.ui(toPhone(sim.vol));bar($('fakeVolume'))}$('dynPanel').hidden=false;dynView()}
+function closeDyn(){if(draft)discard();$('dynPanel').hidden=true}
+function dynLoud(n){
+ if(n<0){autoL=false;lastL=null;lStart=null;dynView();return}
+ if(!online||ps===0||volume<0||toggles[1]===2)return msg('Teybin durumunu bekle')
+ lStart=lastL=n;autoL=true;displaySwitch(1,n,true);dynView();scheduleD()
+}
+function changeLoud(n){
+ if(!autoL||!online||ps===0||lastL===null||lastL===n)return
+ if(send(4,4)){lastL=n;displaySwitch(1,n,true)}
+}
+function resetD(){if(liveOn)endLive("Profil kapandı.");
+ clearTimeout(dTimer);dTimer=0;dBand=null;dynLoud(-1)
+}
+function offD(restore){
+ if(!base)return
+ const old=base
+ if(restore&&online&&ps!==0){changeLoud(lStart);pairEQ(old)}
+ base=null;usingCurve=false;$('report').textContent='';saveDyn();resetD()
+}
+function toggleD(){
+ if(!online||ps===0||volume<0)return msg('Önce açık teybe bağlanıp eşitle')
+ if(base){offD(true);closeDyn();msg('Temel ayarlar gönderildi');return}
+ let a=currentEQ()
+ if(a.includes(-1)){send(1,3);return msg('Önce bas ve tizi ayarla veya eşitle')}
+ base=a;saveDyn();dynView();scheduleD()
+}
+function scheduleD(){
+ if(batch||!base||!online||volume<0||ps===0||measuring)return
+ if(!dTimer)dTimer=setTimeout(updateD,160)
+}
+function updateD(){
+ dTimer=0
+ if(batch||!base||!online||volume<0||ps===0||measuring)return
+ let v=volume,b=dBand
+ dBand=v<=18||(b===0&&v<=20)?0:v>=59||(b===3&&v>=57)?3:v>=50||((b===2||b===3)&&v>=48)?2:1
+ const low=dBand===0,boost=low&&!autoL&&toggles[1]!==1
+ const delta=[boost?1:dBand===3?-2:dBand===2?-1:0,boost?1:0]
+ const dest=usingCurve?interpolate(curve,v):base.map((n,i)=>Math.min(14,Math.max(0,n+delta[i])))
+ const loudLow=mapped47()?v>0&&Scale45.ui(toPhone(v))<=(lastL===1?22:18):low&&v>0
+ if(autoL)changeLoud(loudLow&&!overload&&v<50?1:0)
+ if(usingCurve){
+  dest[0]=Math.max(0,Math.min(14,dest[0]+lowTrim))
+  dest[1]=Math.max(0,Math.min(14,dest[1]+highTrim))
+  if(autoL&&loudLow){dest[0]=Math.min(dest[0],base[0]);dest[1]=Math.min(dest[1],base[1])}
+  if((cfg.guard44!==false&&v>=50)||overload){
+   dest[0]=Math.max(0,Math.min(dest[0],base[0]-(v>=59||overload?2:1)))
+   dest[1]=Math.min(dest[1],base[1])
+  }
+  $('dynRead').textContent='Hedef · Bas '+(dest[0]-7)+' / Tiz '+(dest[1]-7)
+ }
+ let now=currentEQ(),more=false
+ if(!now.includes(-1))now.forEach((n,i)=>{
+  if(n===dest[i])return
+  let next=n+Math.sign(dest[i]-n)
+  if(send(10,i+1,next))setEQ(i+1,next)
+  if(next!==dest[i])more=true
+ })
+ dynView()
+ if(more)dTimer=setTimeout(updateD,350)
+}
+dynView()
+
+add(document.querySelector('nav'),icon('fx')+'Garaj',()=>garage(''))
+const native=window.Car
+let cfg={swipe:true,status:true,autoTheme:true,car:true,art:true,speed:true,spec:false,led:true,boot:true,gps:false,wake:true,night:false,beat:false,engine:false,duck:false,gain:false,launch:false,exit:false,profiles:[[8,6],[8,8],[7,8],[9,8]],odometer:null,records:['Motor yağı','Yağ filtresi','Hava filtresi','Bujiler'].map(name=>({name})),trip:[0,0,0]}
+try{Object.assign(cfg,JSON.parse(Car.data()))}catch(e){}
+if(cfg.albumTheme===undefined){cfg.albumTheme=true;cfg.autoTheme=false}
+if(cfg.albumTheme)cfg.autoTheme=false
+fixed47=cfg.floor47!==false
+const storeDash=()=>{if(native)Car.save(JSON.stringify(cfg))}
+let activeProfile=-1,edit=-1,garageKey='',resetAt=0,lastFix=null,arm=0,sprintStart=0,stillAt=0,stood=0,baseVolume=null,pendingVol=null,navActive=false,drift=0,offset=0,fftAvg=0,beatAt=0,beatColor=0,audioNow=false,lastTick=0,nightMode=null,mutedCover=false
+const signed=n=>n>0?'+'+n:''+n
+function garage(k){
+ menuToggle(false);garageKey=k||'mainmenu'
+ let titles={mainmenu:'Garaj',road:'Yol bilgisayarı',sound:'Ses stüdyosu',layout:'Ana ekran',pilot:'Otomasyon',speech:'Sesli komut',service:'Bakım defteri'}
+ $('gtitle').textContent=titles[garageKey];$('gback').style.visibility=k?'visible':'hidden'
+ $('garage').hidden=false
+ all('#garage article').forEach(x=>x.hidden=x.id!==garageKey)
+ $('garageScroll').scrollTop=0
+ if(k==='pilot'&&native)Car.list()
+ if(k==='service')drawRecords();if(k==='road')showRoad()
+ if(k==='sound')drawProfiles()
+}
+function dismiss(){$('garage').hidden=true;garageKey=''}
+function setupGroup(id,items){
+ for(let [k,s] of Object.entries(items)){
+  let l=document.createElement('label');l.textContent=s
+  let input=document.createElement('input');input.type='checkbox';input.id=(id==='audioOpts'&&k==='spec'?'sound_':'opt_')+k;input.checked=!!cfg[k];input.onchange=()=>option(k,input.checked)
+  l.append(input);$(id).append(l)
+ }
+}
+function option(k,on){
+ cfg[k]=on;proOption(k,on)
+ if(k==='beat'&&on){stopFX();cfg.spec=true}
+ if(k==='spec'&&!on){cfg.beat=false;if(micSourceOn)Preview.microphone(false)}
+ if(k==='gain'&&on)cfg.gps=true
+ if(k==='gps'&&!on){cfg.gain=false;lost()}
+ if(['launch','exit'].includes(k)&&on&&!$('pairedList').value){cfg[k]=false;msg('Önce müzik cihazını seç')}
+ if(native){
+  if(on&&(k==='gps'||k==='gain'))Car.permissions('gps')
+  if(on&&(k==='spec'||k==='beat'))Car.permissions('sound')
+  if(k==='launch'&&cfg.launch)Car.permissions('post')
+  if(['launch','exit'].includes(k))selectDevice()
+ }
+ if(k==='engine'&&on&&native)Car.engine()
+ if(k==='night'||k==='wake')nightMode=null
+ if(k==='autoTheme')theme(cfg.hue||'#ff584f')
+ if(k==='duck')manualNav=false
+ if(k==='duck'||k==='gain'||k==='gps')autoVolume()
+ storeDash();layout()
+}
+function layout(){
+ $('sound_spec').checked=!!cfg.spec
+ for(const k in cfg)if($('opt_'+k))$('opt_'+k).checked=!!cfg[k]
+ $('progress').hidden=!cfg.art||!trackMs;$('speedo').hidden=!cfg.speed;$('spectrum').hidden=!cfg.spec;$('song').hidden=!cfg.art
+ $('home').classList.toggle('cockpit',cfg.speed||cfg.spec)
+ document.querySelector('#home .car').hidden=!cfg.car
+ $('gpsBtn').textContent=cfg.gps?'GPS kapat':'GPS aç'
+ if(native)Car.sources(cfg.gps,cfg.spec)
+ dim()
+}
+function dim(){const hour=new Date().getHours(),low=cfg.night&&(hour>=20||hour<7)
+ if(native&&nightMode!==low){nightMode=low;Car.brightness(cfg.wake&&online,low)}}
+function paired(arr,selected,over,post){
+ const el=$('pairedList');el.innerHTML='';el.add(new Option('Cihaz seç…',''))
+ for(const [addr,name] of arr)el.add(new Option((name||'Bluetooth')+' · '+addr.slice(-5),addr))
+ el.value=selected
+ $('btStatus').textContent='Üstte gösterme '+(over?'açık':'kapalı')+' · Bildirim '+(post?'açık':'kapalı')
+}
+function selectDevice(){
+ const a=$('pairedList').value
+ if(!a){cfg.launch=cfg.exit=false;layout();storeDash()}
+ if(native)Car.automatic(a,cfg.launch,cfg.exit)
+}
+function theme(c){
+ const use=cfg.autoTheme||cfg.albumTheme&&album;if(cfg.albumTheme&&album)c=album
+ const root=document.documentElement.style
+ root.setProperty('--glow',c)
+ root.setProperty('--r',use?c:'#ff584f')
+ const rgb=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))
+ root.setProperty('--ink',use&&(rgb[0]*.299+rgb[1]*.587+rgb[2]*.114)>150?'#111':'#fff')
+ root.setProperty('--accent',use?'color-mix(in srgb, '+c+' 70%, white)':'#ff635b')
+}
+function showTrackArt(src){$('art').hidden=!src;$('disc').hidden=!!src;if(src)$('art').src=src;else $('art').removeAttribute('src')}
+let realSong=null,canRead=false
+function mediaAccess(){
+ if(window.Preview&&Preview.access)Preview.access()
+ else if(native&&!demoMode)Car.permissions('cover')
+}
+function songTap(){
+ if(!canRead){garage('pilot');$('access').parentElement.scrollIntoView({block:'center'});return}
+ if(!realSong){garage('pilot');return}
+ $('bigTitle').textContent=realSong.title
+ $('bigArtist').textContent=realSong.artist
+ $('bigPlatform').textContent=realSong.source
+ $('bigCover').hidden=!realSong.src
+ if(realSong.src)$('bigCover').src=realSong.src
+ $('bigSong').hidden=false
+}
+function nowPlaying(title,artist,src,source,live,granted){
+ canRead=granted
+ realSong=granted&&title&&(!demoMode||live||!sim.play)?{title,artist,src,source,live}:null
+ if(demoMode&&!sim.play)playing(!!live)
+ if(!realSong){$('bigSong').hidden=true;$('bigCover').removeAttribute('src')}
+ if(realSong){
+  if(demoMode&&sim.play){demoMusic(false);playing(!!live)}
+  $('disc').removeAttribute('style');$('disc').textContent='♫'
+  track(title,artist,src,source,live)
+  if(!$('bigSong').hidden)songTap()
+ }else if(demoMode)demoTitle()
+ else track('','','','',false)
+}
+function track(title,artist,src,source,live){
+ $('platform').textContent=source||((demoMode&&title)?'DEMO':'MÜZİK')
+ $('platform').classList.toggle('live',!!live)
+
+ $('titleLine').textContent=title||(canRead?'Müzik bekleniyor':'Şarkı ve kapak')
+ $('artistLine').textContent=artist||(title?'':canRead?'Müzik uygulamasından bir parça başlat':'Bildirim erişimini yönet')
+ showTrackArt(src);songChanged()
+}
+function pulse(play,nav,enabled,gps,mic,fft){
+ audioNow=play
+ if(mode===5||!online)playing(play)
+ document.querySelector('#home .car').classList.toggle('lit',play||run)
+ $('access').textContent=enabled?'Bildirim erişimi açık'+(nav?' · Navigasyon etkin':''):'Bildirim erişimi kapalı'
+ $('gpsStatus').textContent=!cfg.gps?'GPS kapalı':!gps?'Hassas konum izni gerekli':lastFix?'GPS bağlı':'Açık alanda GPS sinyali bekleniyor'
+
+ if(navActive!==nav){manualNav=false;navActive=nav;autoVolume()}else if(nav&&cfg.duck&&offset===0&&!manualNav)autoVolume()
+ dim()
+}
+let micSourceOn=false
+function chooseSpectrum(){if(liveOn)return msg("Önce canlı analizi kapat")
+ if(!(window.Preview&&Preview.microphone))return
+ if(!cfg.spec){cfg.spec=true;storeDash();layout()}
+ micSourceOn=!micSourceOn;Preview.microphone(micSourceOn)
+}
+function fftInfo(allowed,open,quiet,microphone=false){
+ micSourceOn=microphone
+ $('micSource').textContent=microphone?'Telefon sesine dön':'Mikrofonu kullan'
+ $('spectrum').classList.toggle('waiting',!!cfg.spec&&(!allowed||!open||quiet)&&!(demoMode&&sim.play))
+ $('spectrum').classList.toggle('listening',!!cfg.spec&&microphone&&open)
+
+ const sample=demoMode&&sim.play&&!realSong
+ $('fftState').textContent=!cfg.spec?'Spektrum kapalı':sample?'Demo müziği':!allowed?'Telefon müziği için ses izni gerekli':!open?'Ses kaynağı açılamadı':quiet?'Sinyal alınamadı':microphone?'Mikrofon · Ortam sesi':'Telefon sesi · Analiz açık'
+ $('retrySpec').hidden=!cfg.spec||sample||allowed&&open&&!quiet
+ if(!sample&&(!open||!allowed))spectrum(Array(24).fill(0))
+}
+function phoneSpectrum(levels){
+ if(!cfg.spec||demoMode&&sim.play&&!realSong)return
+ spectrum(levels)
+}
+$('spectrum').onclick=()=>{garage('sound');$('audioOpts').scrollIntoView({block:'start'})}
+function spectrum(levels){
+ const bars=$('spectrum').children
+ levels.forEach((n,j)=>bars[j].style.transform='scaleY('+Math.max(.05,n/100)+')')
+ let now=Date.now(),bass=(levels[0]+levels[4]+levels[6])/3
+ if(cfg.beat&&online&&mode===5&&ps!==0&&!measuring&&!fx&&audioNow&&bass>Math.max(12,fftAvg*1.24)&&now-beatAt>500){
+  beatAt=now;beatColor=(beatColor+1)%7;color(beatColor)
+ }
+ fftAvg=.85*fftAvg+.15*bass
+}
+let manualNav=false
+function onVolume(v){
+ if(v<0){manualNav=false;navActive=false;baseVolume=null;pendingVol=null;offset=0;return}
+ if(v===pendingVol){pendingVol=null;return}
+ if(v!==volume||baseVolume===null){if(navActive&&offset===-4)manualNav=true;baseVolume=v;offset=0;pendingVol=null}
+}
+function autoVolume(){
+ if(batch)return
+ if(manualNav&&navActive||!online||mode!==5||volume<1||ps===0||measuring||draft||drag||baseVolume===null||pendingVol!==null)return
+ let correction=cfg.duck&&navActive?-4:cfg.gain&&lastFix?drift:0
+ if(roadActive48&&liveOn&&!navActive){
+  let gap=Date.now()-roadAt<90000?roadNoise:0
+  let extra=lastFix&&lastFix.k>=25?Math.max(drift,gap):0
+  let cap=cfg.limitScale===mediaMax?Math.floor(cfg.safeLevel*63/mediaMax):0
+  correction=Math.max(0,Math.min(extra,cap-baseVolume,50-baseVolume))
+  if(overload)correction=0
+  $('roadText').textContent=lastFix?'Telafi +'+correction+' · '+(gap?'Ortam + GPS':'GPS')+' · Sınır '+Math.round(cfg.safeLevel*100/mediaMax):'GPS bekleniyor'
+ }
+ if(correction===offset)return
+ let next=Math.max(mapped47()?Math.min(baseVolume,toRadio(Scale45.value(1))):1,Math.min(63,baseVolume+correction))
+ if(correction>0)next=Math.min(next,Math.max(50,baseVolume))
+ if(next===volume){offset=correction;return}
+ if(send(4,3,next)){
+  pendingVol=next;offset=correction
+  setTimeout(()=>{if(pendingVol===next){pendingVol=null;send(1,3)}},1600)
+ }
+}
+function lost(){lastFix=null;finishRoad();gpsReset();renderDash();drift=0;stood=0;stillAt=0
+ $('kph').textContent='—';$('roadSpeed').textContent='— km/sa'
+ if(arm)finishSprint('GPS kesildi.');autoVolume()}
+function showTrip(){
+ const [km,sec,hi]=cfg.trip
+ let hrs=Math.floor(sec/3600),mins=Math.floor(sec/60)%60,secs=Math.floor(sec)%60
+ $('distance').textContent=km.toFixed(2)+' km';$('tripMini').textContent=km.toFixed(1)+' km'
+ $('duration').textContent=[hrs,mins,secs].map(n=>String(n).padStart(2,'0')).join(':')
+ $('avg').textContent=(sec?km*3600/sec:0).toFixed(1)+' km/sa'
+ $('topSpeed').textContent=Math.round(hi)+' km/sa'
+}
+function fix(k,t){if(batch&&k>3&&!demoMode)stopAll("Araç hareket etti.",false,true);
+ if(!cfg.gps)return
+ let prev=lastFix,dt=prev?(t-prev.t)/1000:0
+ if(prev&&dt<=0)return
+ if(dt>3){lost();prev=null}
+ if(k<2)k=0
+ if(k===0){if(!stillAt)stillAt=t;stood=t-stillAt}else{stillAt=0;stood=0}
+ if(prev){
+  quarterFix(prev,k,t,dt);recordFix(prev,k,dt);cfg.trip[0]+=(prev.k+k)/2*dt/3600;cfg.trip[1]+=dt
+  if(arm===1&&k>0){sprintStart=prev.t;arm=2;$('sprintNote').textContent='GPS ölçümü sürüyor'}
+  if(arm===2){
+   if(k>=100&&prev.k<100){
+    let elapsed=(prev.t+(t-prev.t)*(100-prev.k)/(k-prev.k)-sprintStart)/1000
+    if(elapsed>1){cfg.best=cfg.best?Math.min(cfg.best,elapsed):elapsed;$('sprint').textContent='≈ '+elapsed.toFixed(1)+' sn';finishSprint('En iyi süre · '+cfg.best.toFixed(1)+' sn');storeDash()}
+    else finishSprint('Ölçüm geçersiz')
+   }else if(k===0||t-sprintStart>120000)finishSprint('Ölçüm durdu.')
+  }
+ }
+ cfg.trip[2]=Math.max(cfg.trip[2],k)
+ lastFix={k,t};lastTick=Date.now();$('kph').textContent=Math.round(k);$('roadSpeed').textContent=Math.round(k)+' km/sa'
+ drift=k>=90||drift===2&&k>=85?2:k>=50||drift>=1&&k>=45?1:0
+ showTrip();renderDash();autoVolume()
+ if(!prev||t-prev.t>0&&Math.floor(t/5000)!==Math.floor(prev.t/5000))storeDash()
+}
+function finishSprint(s){arm=0;$('arm').textContent='Hazırla';$('sprintNote').textContent=s}
+function armSprint(){
+ if(arm){if(qArm)dualRun();else finishSprint('İptal edildi.');return}
+ if(!lastFix||stood<2000)return msg('GPS açıkken en az iki saniye hareketsiz bekle')
+ arm=1;$('arm').textContent='İptal';$('sprint').textContent='—';$('sprintNote').textContent='Kapalı pist · Hareket bekleniyor'
+}
+function resetTrip(){
+ if(Date.now()-resetAt>4000){resetAt=Date.now();return msg('Sıfırlamak için tekrar dokun')}
+ cfg.trip=[0,0,0];resetAt=0;showTrip();storeDash()
+}
+function suspendDrive(){finishRoad();storeDash();audioNow=false;lastFix=null;lost();spectrum(Array(24).fill(0))}
+setInterval(()=>{if(lastFix&&Date.now()-lastTick>3500)lost()},1000)
+const profileNames=['Gece','Şehir içi','Uzun yol','Performans']
+function drawProfiles(){
+ $('profiles').innerHTML=''
+ cfg.profiles.forEach((p,i)=>{
+ const b=add($('profiles'),'<b>'+profileNames[i]+'</b><small>Bas '+signed(p[0]-7)+' · Tiz '+signed(p[1]-7)+'</small>',()=>{
+ if(!online||ps===0)return msg('Önce teybe bağlan')
+ if(base)offD(true);send(11,6);pairEQ(p);activeProfile=i;drawProfiles();msg(profileNames[i]+' gönderildi')})
+ b.classList.toggle('active',i===activeProfile)})
+}
+function storeProfile(){
+ if(!online||currentEQ().includes(-1))return msg('Önce teyple eşitle')
+ if(activeProfile<0)return msg('Önce bir profil seç, sonra EQ’yu düzenle')
+ cfg.profiles[activeProfile]=currentEQ();storeDash();drawProfiles();msg('Profil kaydedildi')
+}
+function odometer(){
+ let n=+$('odo').value;if(!$('odo').value||!Number.isInteger(n)||n<0||n>9999999)return msg('Geçerli kilometre gir')
+ cfg.odometer=n;storeDash();drawRecords()
+}
+function drawRecords(){
+ $('odo').value=(cfg.odometer==null?'':cfg.odometer);$('records').innerHTML=''
+ cfg.records.forEach((r,i)=>{
+ let box=document.createElement('div');box.className='box'
+ let b=document.createElement('b');b.textContent=r.name;box.append(b)
+ const p=document.createElement('p');let left=r.km+r.gap-cfg.odometer
+ p.textContent=r.gap?[r.date,r.km+' km',cfg.odometer===null?'Sonraki '+(r.km+r.gap)+' km':left>0?left+' km kaldı':Math.abs(left)+' km gecikti'].filter(Boolean).join(' · '):'Bakım aralığı ekle'
+ if(r.gap&&cfg.odometer!==null&&left<=500)p.style.color='#ff9b76'
+ box.append(p);add(box,'Düzenle',()=>editService(i)).className='pill';$('records').append(box)
+ })
+}
+function editService(i){
+ edit=i;let r=cfg.records[i]||{}
+ $('task').value=r.name||'';$('serviceDate').value=r.date||'';$('lastKm').value=r.km!=null?r.km:(cfg.odometer==null?'':cfg.odometer);$('gapKm').value=r.gap||''
+ $('editTitle').textContent=i<0?'Bakım ekle':'Bakımı düzenle';$('editTitle').scrollIntoView()
+}
+function writeService(){
+ let name=$('task').value.trim(),date=$('serviceDate').value,km=+$('lastKm').value,gap=+$('gapKm').value
+ if(!name||!$('lastKm').value||!Number.isInteger(km)||!Number.isInteger(gap)||gap<=0||km<0||gap>999999||km>9999999)return msg('İşlem, kilometre ve aralık gir')
+ if(edit<0&&cfg.records.length>=80)return msg('80 kayıt sınırı')
+ cfg.records[edit<0?cfg.records.length:edit]={name,date,km,gap}
+ storeDash();drawRecords();editService(-1);$('garageScroll').scrollTop=0;msg('Kaydedildi')
+}
+function talk(){if(!cfg.voiceInfo&&garageKey!=='speech'){garage('speech');return}cfg.voiceInfo=true;storeDash();if(native&&!measuring)Car.speak()}
+function voice(raw){
+ if(measuring||draft)return
+ let s=raw.toLocaleLowerCase('tr').replace(/[.,!?]/g,'').trim()
+ if(['sesi artır','sesi arttır','ses aç','sesi aç'].includes(s))step(1)
+ else if(['ses kıs','sesi kıs','sesi azalt'].includes(s))step(-1)
+ else if(s==='sessiz'||s==='sessiz mod')flip(0)
+ else if(s==='sonraki şarkı'||s==='sonraki')media(1)
+ else if(s==='önceki şarkı'||s==='önceki')media(-1)
+ else if(s==='oynat'||s==='duraklat'){if(run!==(s==='oynat'))media(0)}
+ else if(['kırmızı','yeşil','mavi','sarı','turkuaz','mor','beyaz'].includes(s)){stopFX();color(['kırmızı','yeşil','mavi','sarı','turkuaz','mor','beyaz'].indexOf(s))}
+ else if(s==='radyo'||s==='bluetooth'){const v=s==='radyo'?4:5;if(send(8,v))setMode(v)}
+ else if(['ana ekran','ekolayzer','aydınlatma'].includes(s)){dismiss();page(['ana ekran','ekolayzer','aydınlatma'].indexOf(s))}
+ else if(s==='hız')garage('road')
+ else return msg('Tanıyamadım · '+raw.slice(0,35))
+ msg(s)
+}
+function intro(demo){
+ if(!demo&&!cfg.boot)return
+ $('intro').hidden=false
+ if(cfg.engine&&native)Car.engine()
+ setTimeout(()=>$('intro').hidden=true,1900)
+}
+const plus=window.Plus
+let album='',lastLed=-1,serialNo=-1,trackMs=0,startMs=0,stamp=0,rate=0,seeking=false,lines=[],lineId=0,sourceKey='',batteryLabel='',fullOn=false
+function timeline(id,pos,len,r,seek){
+ serialNo=id;trackMs=Math.max(0,len);startMs=pos;stamp=performance.now();rate=r
+ $('progress').hidden=!cfg.art||!trackMs
+ $('seek').disabled=!seek;$('seek').max=trackMs
+ paintTime()
+}
+function clockMs(n){n=Math.floor(Math.max(0,n)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function paintTime(){
+ if(!trackMs)return
+ let p=seeking?+$('seek').value:Math.max(0,Math.min(trackMs,startMs+(performance.now()-stamp)*rate))
+ if(!seeking)$('seek').value=p
+ bar($('seek'));$('passed').textContent=clockMs(p);$('left').textContent='−'+clockMs(trackMs-p)
+ if(lines.length&&!$('bigSong').hidden){
+ let j=lines.length-1;while(j>=0&&lines[j][0]>p)j--
+ $('verse').textContent=lines[j]&&lines[j][1]||'♪';$('following').textContent=lines[j+1]&&lines[j+1][1]||''
+ }
+}
+setInterval(paintTime,350)
+$('seek').oninput=()=>{seeking=true;paintTime()}
+$('seek').onchange=()=>{startMs=+$('seek').value;stamp=performance.now();seeking=false;plus&&plus.seek(startMs,serialNo)}
+$('seek').onpointercancel=()=>seeking=false
+function getLines(){
+ lines=[];lineId++;$('following').textContent=''
+ $('verse').textContent=cfg.lyrics?'Şarkı bilgisi bekleniyor':''
+ $('words').textContent=cfg.lyrics?'Sözleri yenile':'Canlı sözleri aç'
+ if(cfg.lyrics&&(realSong&&realSong.artist)&&plus){
+  $('verse').textContent='Sözler aranıyor…'
+  plus.lyrics(lineId,realSong.title,realSong.artist,Math.round(trackMs/1000))
+ }
+}
+function gotLines(id,data){
+ if(id!==lineId||!cfg.lyrics)return
+ lines=[]
+ for(let row of data.split('\n')){
+ const text=row.replace(/\[[^\]]*\]/g,'').trim()
+ let pattern=/\[(\d+):(\d+(?:\.\d+)?)\]/g,m;while((m=pattern.exec(row)))lines.push([(+m[1]*60+ +m[2])*1000,text])
+ }
+ lines.sort((a,b)=>a[0]-b[0])
+ $('verse').textContent=data==='!'?'Bağlantı kurulamadı':!lines.length?'Senkronize söz bulunamadı':!trackMs?'Zaman bilgisi yok':'♪'
+ paintTime()
+}
+function songChanged(){
+ let key=realSong?[realSong.title,realSong.artist,realSong.source].join('|'):''
+ if(key!==sourceKey){sourceKey=key;album='';lastLed=-1;getLines();theme(cfg.hue||'#ff584f')}
+ $('miniTitle').textContent=$('titleLine').textContent
+ $('miniArtist').textContent=$('artistLine').textContent
+ $('miniArt').hidden=!(realSong&&realSong.src)
+ if((realSong&&realSong.src))$('miniArt').src=realSong.src
+ if(!(realSong&&realSong.src)){album='';lastLed=-1;$('miniArt').removeAttribute('src');theme(cfg.hue||'#ff584f')}
+}
+$('art').addEventListener('load',()=>{
+ if(!(realSong&&realSong.src)||$('art').getAttribute('src')!==realSong.src)return
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=80
+ const g=canvas.getContext('2d');g.drawImage($('art'),0,0,80,80)
+ const data=g.getImageData(0,0,80,80).data
+ const bins=Array.from({length:24},()=>[0,0,0,0])
+ for(let i=0;i<data.length;i+=4){
+  const r=data[i],g=data[i+1],b=data[i+2],hi=Math.max(r,g,b),d=hi-Math.min(r,g,b)
+  if(hi<60||d<25||data[i+3]<100)continue
+  const hue=hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d
+  const j=(Math.round(hue*4)+24)%24,w=(d/hi)**3*(hi/255)**1.8
+  for(const t of [-1,0,1]){
+   const v=bins[(j+t+24)%24],weight=w*(t?.28:1)
+   v[0]+=weight;v[1]+=weight*r;v[2]+=weight*g;v[3]+=weight*b
+  }
+ }
+ const [score,...sums]=bins.sort((a,b)=>b[0]-a[0])[0]
+ const rgb=score>1?sums.map(x=>Math.round(42+208*x/Math.max(...sums))):[225,226,231]
+ album='#'+rgb.map(x=>x.toString(16).padStart(2,'0')).join('')
+ theme(cfg.hue||'#ff584f');matchLed()
+})
+function matchLed(){
+ if(!cfg.coverLed||!album||!online||ps!==1||fx||measuring||cfg.beat)return
+ let dist=colors.slice(0,7).map(c=>[1,3,5].reduce((n,i)=>n+(parseInt(c.slice(i,i+2),16)-parseInt(album.slice(i,i+2),16))**2,0))
+ let j=dist.indexOf(Math.min(...dist));if(lastLed!==j){lastLed=j;color(j)}
+}
+function phoneInfo(b,net,bt){
+ batteryLabel=[net,bt?'BT açık':'BT kapalı',b>=0?'%'+b:''].join('  ·  ')
+ drawStatus()
+}
+function drawStatus(){
+ const text=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'   '+batteryLabel
+ $('info').textContent=$('phoneBar').textContent=text
+ $('phoneBar').hidden=!(cfg.status&&fullOn)
+ document.body.classList.toggle('withBar',!$('phoneBar').hidden)
+}
+setInterval(drawStatus,10000)
+function sensors(){plus&&plus.sensors(!!cfg.light,!$('deck').hidden)}
+function deck(on){
+ dismiss();$('deck').hidden=!on;sensors();drawStatus();renderDash()
+ if(on&&!cfg.gps)msg('GPS için Yol bilgisayarı → GPS aç')
+}
+function renderDash(){
+ let k=lastFix&&lastFix.k
+ $('digital').textContent=k==null?'—':Math.round(k)
+ $('gpsFlag').textContent=demoMode?'DEMO':k==null?'GPS BEKLENİYOR':'GPS'
+ $('arc').setAttribute('stroke-dasharray',Math.min(240,k||0)+' 240')
+ $('km').textContent=cfg.trip[0].toFixed(1)+' km'
+ $('maxV').textContent=Math.round(cfg.trip[2])+' km/sa'
+ $('run100').textContent=$('sprint').textContent
+ $('run400').textContent=$('quarter').textContent
+ $('miniPlay').innerHTML=icon(run?'pause':'play')
+}
+function accel(g){$('meter').textContent=g.toFixed(2)+' G'}
+for(let n=0;n<=240;n+=5){
+ let a=(135+270*n/240)*Math.PI/180,x=r=>160+r*Math.cos(a),y=r=>160+r*Math.sin(a),major=n%20===0
+ $('ticks').innerHTML+='<path stroke="'+(n>=200?'#ff655e':major?'#eee':'#545761')+'" stroke-width="2" d="M'+x(131)+' '+y(131)+' L'+x(major?118:125)+' '+y(major?118:125)+'"/>'+(major?'<text x="'+x(105)+'" y="'+(y(105)+4)+'">'+n+'</text>':'')
+}
+let qArm=false,meters=0,qStart=0
+function cancelQ(){qArm=false;$('dual').textContent=$('arm400').textContent='Pist ölçümü'}
+function dualRun(){
+ if(qArm){$('quarter').textContent='—';cancelQ();renderDash();if(arm)finishSprint('İptal edildi.');return}
+ if(!lastFix||stood<2000)return msg('GPS açıkken iki saniye hareketsiz bekle')
+ if(arm===2)return msg('Önce mevcut ölçümü bitir')
+ if(!arm)armSprint()
+ qArm=true;qStart=meters=0;$('quarter').textContent='Hazır';$('dual').textContent=$('arm400').textContent='İptal';renderDash()
+}
+function quarterFix(prev,k,t,dt){
+ if(demoMode&&prev)accel(Math.abs(k-prev.k)/35.30394/dt)
+ if(!qArm||!prev)return
+ if(!qStart&&!k)return
+ if(!qStart)qStart=prev.t
+ if(k===0||t-qStart>180000){$('quarter').textContent='Durdu';cancelQ();return}
+ const gap=(prev.k+k)*dt/7.2
+ meters+=gap;$('quarter').textContent=Math.floor(meters)+' m'
+ if(meters>=400){let secs=(t-qStart)/1000-(meters-400)*dt/gap
+ $('quarter').textContent='≈ '+secs.toFixed(1)+' sn';cancelQ()}
+}
+let held=false,lastAngle=0,rem=0
+function angle(e){let b=$('knob').getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)*180/Math.PI}
+function showKnob(){if(volume<0)return msg('Önce teybe bağlan');$('rotary').hidden=false;drawKnob()}
+function drawKnob(){$('num').textContent=Scale45.ui(shown);$('knob').style.setProperty('--angle',Math.max(0,Scale45.ui(shown))*2.7+'deg')}
+$('read').onclick=showKnob
+$('knob').onpointerdown=e=>{held=true;lastAngle=angle(e);rem=0;e.currentTarget.setPointerCapture(e.pointerId)}
+$('knob').onpointermove=e=>{
+ if(!held)return
+ let a=angle(e),d=(a-lastAngle+540)%360-180;lastAngle=a
+ if(Math.abs(d)>60)return
+ rem+=d
+ if(Math.abs(rem)>=6){let v=Math.trunc(rem/6);step(Math.min(2,Math.max(-2,v)));rem-=v*6;plus&&plus.click()}
+}
+$('knob').onlostpointercapture=()=>held=false
+function gpsReset(){if(qArm){$('quarter').textContent='GPS kesildi';cancelQ()}if(demoMode)$('meter').textContent='— G'}
+let tapTime=0,origin=null
+const carFace=document.querySelector('#home .car')
+carFace.onpointerdown=e=>{origin=[e.clientX,e.clientY];carFace.setPointerCapture(e.pointerId)}
+carFace.onpointerup=e=>{
+ if(!origin)return
+ let x=e.clientX-origin[0],y=e.clientY-origin[1];origin=null
+ if(Math.hypot(x,y)<14){
+  let now=Date.now();if(now-tapTime<380){deck(true);tapTime=0}else tapTime=now
+ }else if(cfg.swipe&&Math.max(Math.abs(x),Math.abs(y))>38){
+  if(Math.abs(x)>Math.abs(y))media(x<0?1:-1)
+  else step(-Math.sign(y)*Math.min(4,Math.ceil(Math.abs(y)/45)))
+ }
+}
+let routes=JSON.parse(plus&&plus.history()||'[]'),tripNow=null,point=null,pointAt=0
+function coordinate(x,y){if(cfg.record){point=[+x.toFixed(5),+y.toFixed(5)];pointAt=Date.now()}}
+function saveRoutes(){plus&&plus.saveHistory(JSON.stringify(routes))}
+function recordFix(prev,k,dt){
+ if(!cfg.record||!prev)return
+ if(demoMode)coordinate(40.8+sim.dist*.0001,30.7+.001*Math.sin(sim.dist/9))
+ if(!tripNow&&k<3)return
+ if(!tripNow){tripNow={time:Date.now(),km:0,sec:0,top:0,path:[]};routes.unshift(tripNow);routes.length=Math.min(routes.length,20)}
+ let r=tripNow;r.km+=(prev.k+k)*dt/7200;r.sec+=dt;r.top=Math.max(r.top,k)
+ if(point&&Date.now()-pointAt<3000&&k>=2){
+ let prevP=r.path[r.path.length-1]
+ if(!prevP||Math.hypot(point[0]-prevP[0],point[1]-prevP[1])>.00015)r.path.push(point)
+ if(r.path.length>1600)r.path=r.path.filter((_,i)=>!(i%2))
+ }
+ if(Math.floor(r.sec/10)!==Math.floor((r.sec-dt)/10))saveRoutes()
+}
+function finishRoad(){if(tripNow){saveRoutes();tripNow=null}point=null}
+function showRoad(){
+ const h=$('history');h.replaceChildren()
+ if(!routes.length)h.textContent='Kayıtlı sürüş yok.'
+ for(let r of routes){
+  let line=document.createElement('details'),summary=document.createElement('summary')
+  summary.textContent=new Date(r.time).toLocaleString('tr-TR')+'  ·  '+r.km.toFixed(2)+' km'
+  line.append(summary);let p=document.createElement('p')
+  p.textContent=clockMs(r.sec*1000)+' dk:sn  ·  Ort. '+(r.km*3600/Math.max(.1,r.sec)).toFixed(1)+' km/sa  ·  Maks. '+Math.round(r.top)+' km/sa';line.append(p)
+  if(r.path.length>=2){
+   let c=document.createElement('canvas');c.width=640;c.height=270;line.append(c)
+   let g=c.getContext('2d'),xs=r.path.map(p=>p[1]*Math.cos(r.path[0][0]*Math.PI/180)),ys=r.path.map(p=>-p[0])
+   let minX=Math.min(...xs),minY=Math.min(...ys),dx=Math.max(...xs)-minX,dy=Math.max(...ys)-minY,s=Math.min(580/(dx||1e-7),210/(dy||1e-7))
+   let x=i=>320+(xs[i]-minX-dx/2)*s,y=i=>135+(ys[i]-minY-dy/2)*s
+   g.strokeStyle='#ff665f';g.lineWidth=5;g.lineJoin='round';g.beginPath()
+   xs.forEach((_,i)=>g.lineTo(x(i),y(i)));g.stroke()
+   for(let i of [0,xs.length-1]){g.beginPath();g.fillStyle=i?'#fff':'#46e3a7';g.arc(x(i),y(i),9,0,Math.PI*2);g.fill()}
+  }
+  h.append(line)
+ }
+ let loc=plus&&plus.spot()||''
+ $('parkText').textContent=loc?new Date(+loc.split(',')[2]).toLocaleString('tr-TR')+' · '+loc.split(',').slice(0,2).join(', '):'Park konumu yok.'
+ $('parkMap').hidden=!loc;$('parkMap').onclick=()=>plus.map(...loc.split(',').slice(0,2).map(Number))
+}
+let eraseTime=0
+function eraseRoad(){if(Date.now()-eraseTime>4500){eraseTime=Date.now();return msg('Sürüşleri silmek için tekrar dokun')}finishRoad();routes=[];saveRoutes();showRoad()}
+function proOption(k,on){
+ if(k==='record'||k==='parking'){
+  if(on&&!cfg.gps){cfg.gps=true;if(native)Car.permissions('gps')}
+  if(k==='parking')plus&&plus.parking(on)
+  if(k==='record'&&!on)finishRoad()
+ }
+ if(k==='gps'&&!on){cfg.record=cfg.parking=false;plus&&plus.parking(false);finishRoad()}
+ if(k==='light'){sensors();nightMode=null;if(on)cfg.night=false}
+ if(k==='night'&&on){cfg.light=false;sensors()}
+ if(k==='albumTheme'||k==='autoTheme'){
+  if(on)cfg[k==='autoTheme'?'albumTheme':'autoTheme']=false
+  theme(cfg.hue||'#ff584f')
+ }
+ if(k==='lyrics')getLines()
+ if(k==='beat'&&on)cfg.coverLed=false
+ if(k==='coverLed'&&on){cfg.beat=false;stopFX();lastLed=-1;matchLed()}
+ if(k==='status')drawStatus()
+}
+let connectTimer,connectedAt=0
+function newConnection(ok){
+ clearTimeout(connectTimer)
+ lastLed=-1
+ if(!ok){finishRoad();return}
+ if(demoMode)return
+ const fresh=Date.now()-connectedAt>30000;connectedAt=Date.now()
+ if(native&&fresh&&cfg.boot)intro(false)
+ connectTimer=setTimeout(()=>{
+ if(!online||document.hidden)return
+ matchLed()
+ if(fresh&&cfg.playOn&&mode===5&&ps===1&&!measuring)plus&&plus.resumeMusic()
+ },2400)
+}
+setupGroup('styleOpts',{albumTheme:'Kapak rengine uyumlu tema',light:'Işık sensörüyle parlaklık',status:'Tam ekranda telefon bilgileri',swipe:'131 üzerinde kaydırma'})
+setupGroup('audioOpts',{spec:'Canlı spektrum',coverLed:'Albüm kapağına göre LED',lyrics:'Canlı sözler · LRCLIB'})
+setupGroup('autoOpts',{playOn:'BT bağlanınca müziği sürdür'})
+setupGroup('routeOpts',{record:'Sürüş geçmişi',parking:'Park konumunu kaydet'})
+sensors();drawStatus();renderDash()
+
+setupGroup('viewOpts',{car:'131 görseli',speed:'Hız göstergesi',art:'Şarkı ve albüm kapağı',spec:'Canlı spektrum'})
+setupGroup('styleOpts',{autoTheme:'LED rengine uyumlu tema',night:'Otomatik gece modu',boot:'Açılış animasyonu',engine:'Motor sesi'})
+setupGroup('audioOpts',{beat:'Basa göre LED rengi'})
+setupGroup('autoOpts',{wake:'Bağlıyken ekranı açık tut',gain:'Hıza göre ses',duck:'Navigasyonda sesi kıs'})
+setupGroup('btOpts',{launch:'Bağlanınca aç',exit:'Bağlantı kesilince kapat'})
+for(let j=0;j<24;j++)$('spectrum').append(document.createElement('i'))
+if(cfg.hue)glow(cfg.hue)
+if(cfg.best)$('sprint').textContent='≈ '+cfg.best.toFixed(1)+' sn'
+theme(cfg.hue||'#ff584f');showTrip();layout();track('','','');if(native&&demoMode)intro(false)
+
+resetSwitches();loadSeq();power(-1);page(0);if(demoMode)bootDemo()
+if(cfg.spec&&native&&window.Preview&&Preview.spectrumOn&&!cfg.fft31){
+ cfg.fft31=true;storeDash();Car.permissions('sound')
+}
+</script></body></html>

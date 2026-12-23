@@ -1,0 +1,5 @@
+            <usecase>
+                <name>PAL_STREAM_LOOPBACK</name>
+                <channels>1</channels>
+                <snd_device_name>handset-mic</snd_device_name>
+            </usecase>
